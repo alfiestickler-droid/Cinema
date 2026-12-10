@@ -32,7 +32,7 @@
                    Margin="0,20,0,0"/>
 
 
-        <StackPanel x:Name="ScreeningStack" Grid.Row="1" Visibility="Visible">
+        <StackPanel x:Name="ScreeningStack" Grid.Row="1" Visibility="Collapsed">
             <TextBlock Text="Pick a screening"
                        HorizontalAlignment="Center"
                        Background="#010863"
@@ -100,7 +100,7 @@
 
         </StackPanel>
 
-            <StackPanel x:Name="SeatSelStack" Grid.Row="1" Visibility="Collapsed">
+            <StackPanel x:Name="SeatSelStack" Grid.Row="1" Visibility="Visible">
                 <TextBlock Text="Select Seats"
                            HorizontalAlignment="Center"
                            Background="#010863"
@@ -117,12 +117,50 @@
                            Padding="10"
                            FontFamily="Consolas"/> <!--Keeps map straight as every char is same size-->
 
+                <StackPanel Orientation="Horizontal" Margin="15" HorizontalAlignment="Center">
+
+                    <TextBlock Text="Row" Margin="10,0" FontSize="19" Background="#010863" Foreground="White" Padding="5"/>
+                    <ComboBox x:Name="RowSelection" Margin="0,0,90,0"/>
+
+                    <TextBlock Text="Seat" FontSize="19" Background="#010863" Foreground="White" Padding="5"/>
+                    <ComboBox x:Name="SeatSelection" Margin="10,0"/>
+
+                </StackPanel>
+
                 <Button x:Name="ContinueSeatSel"
                         Content="Continue"
                         Margin="10"
                         Padding="10"
-                        Width="90"/>
+                        Width="90" Click="ContinueSeatSel_Click"/>
 
+            </StackPanel>
+
+            <StackPanel x:Name="BookingConformationStack" Grid.Row="1" Visibility="Collapsed">
+                <TextBlock Text="Booking Conformation"
+                HorizontalAlignment="Center"
+                Background="#010863"
+                Foreground="White"
+                FontSize="25"
+                Margin="0,20"
+                Padding="10"/>
+
+                <TextBlock x:Name="BookingConformationText" 
+                Width="Auto"
+                Background="#010863"
+                Foreground="White"
+                HorizontalAlignment="Center"
+                Padding="10"
+                           FontSize="19"
+                           Margin="0,0,0,10"/>
+
+                <TextBlock Text="Keep note of your ID you might need it if you want to cancel"
+                           Width="Auto"
+                           Background="#010863"
+                           Foreground="White"
+                           HorizontalAlignment="Center"
+                           Padding="10"
+                           FontSize="15"/>
+            
             </StackPanel>
 
         </Grid>

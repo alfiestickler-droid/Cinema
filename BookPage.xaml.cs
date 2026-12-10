@@ -22,6 +22,10 @@ namespace Cinema
         {
             InitializeComponent();
             ScreeningsListBox.ItemsSource = App.Cinema1.Screenings;
+            ScreeningStack.Visibility = Visibility.Visible;
+            DetailsStack.Visibility = Visibility.Collapsed;
+            SeatSelStack.Visibility = Visibility.Collapsed;
+            BookingConformationStack.Visibility = Visibility.Collapsed;
         }
 
         private void ContinueScreening_Click(object sender, RoutedEventArgs e)
@@ -71,6 +75,34 @@ namespace Cinema
                 SeatSelStack.Visibility = Visibility.Visible;
                 Screening selectedScreening = ScreeningsListBox.SelectedItem as Screening;
                 SeatSelMap.Text = selectedScreening.ShowSeats();
+
+                for (int i = 0; i < selectedScreening.Screen.Rows; i++)
+                {
+                    RowSelection.Items.Add((char)('A' + i));
+                }
+
+                for (int i = 0; i < selectedScreening.Screen.Cols; i++)
+                {
+                    SeatSelection.Items.Add(i + 1);
+                }
+            }
+        }
+
+        private void ContinueSeatSel_Click(object sender, RoutedEventArgs e)
+        {
+            if (RowSelection == null || SeatSelection == null)
+            {
+                MessageBox.Show(
+                    "Must type a name to continue",
+                    "Error",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Error);
+            }
+            else
+            {
+                SeatSelStack.Visibility= Visibility.Collapsed;
+                BookingConformationStack.Visibility= Visibility.Visible;
+                BookingConformationText.Text = App.Cinema1.CreateBooking();
             }
         }
     }
