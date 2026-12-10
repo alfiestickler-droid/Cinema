@@ -19,6 +19,29 @@ namespace Cinema
         public MainWindow()
         {
             InitializeComponent();
+            MainFrame.Navigate(new Home());
+        }
+
+        private void homePage_Click(object sender, RoutedEventArgs e)
+        {
+            MainFrame.Navigate(new Home());
+        }
+
+        private void MovieListPage_Click(object sender, RoutedEventArgs e)
+        {
+            MainFrame.Navigate(new MoviesPage());
+        }
+
+        private void SchedulePage_Click(object sender, RoutedEventArgs e)
+        {
+            MainFrame.Navigate(new SchedulePage());
+        }
+
+        private void BookPage_Click(object sender, RoutedEventArgs e)
+        {
+            MainFrame.Navigate(new BookPage());
         }
     }
+
+   
 }

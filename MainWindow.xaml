@@ -15,14 +15,62 @@
 
         <StackPanel Grid.Row="0" Orientation="Horizontal" Background="#010863">
 
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                <Button x:Name="home"
+                        Content="Home"
+                        FontSize="20"
+                        Height="50"
+                        Width="90"
+                        Margin="40,0,0,0"
+                        Click="homePage_Click"
+                        Cursor="Hand"/>
+
+                <Button x:Name="movies"
+                        Content="Movies"
+                        FontSize="20"
+                        Height="50"
+                        Width="90"
+                        Margin="20,0,0,0"
+                        Click="MovieListPage_Click"
+                        Cursor="Hand"/>
+                
+            </StackPanel>
+            
+
             <TextBlock Text="Cinema"
                        Foreground="White"
                        Padding="10"
                        FontSize="50"
                        FontWeight="Bold"
-                       Margin="290,0,0,0"/>
+                       Margin="60,0,0,0"
+                       Cursor="Hand"
+                       HorizontalAlignment="Center"/>
+
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                <Button x:Name="schedule"
+                        Content="Schedule"
+                        FontSize="20"
+                        Height="50"
+                        Width="90"
+                        Margin="40,0,0,0"
+                        Click="SchedulePage_Click"
+                        Cursor="Hand"/>
+
+                <Button x:Name="book"
+                        Content="Book"
+                        FontSize="20"
+                        Height="50"
+                        Width="90"
+                        Margin="20,0,0,0"
+                        Click="BookPage_Click"
+                        Cursor="Hand"/>
+            </StackPanel>
+            
 
         </StackPanel>
-        
+
+        <Frame x:Name="MainFrame" Grid.Row="1" NavigationUIVisibility="Hidden" Background="#4cc8ed"/>
+
     </Grid>
 </Window>
