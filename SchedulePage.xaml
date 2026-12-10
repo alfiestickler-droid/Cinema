@@ -35,6 +35,7 @@
          Background="#010863"
          Foreground="White"
          Padding="20"
-         FontSize="15"/>
+         FontSize="15"
+                 IsReadOnly="True"/>
     </Grid>
 </Page>

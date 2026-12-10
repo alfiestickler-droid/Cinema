@@ -21,6 +21,37 @@ namespace Cinema
         public BookPage()
         {
             InitializeComponent();
+            ScreeningsListBox.ItemsSource = App.Cinema1.Screenings;
+        }
+
+        private void ContinueScreening_Click(object sender, RoutedEventArgs e)
+        {
+
+            if(ScreeningsListBox.SelectedItem == null)
+            {
+                MessageBox.Show(
+                    "Must select a screening to continue",
+                    "Error",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Error);
+            }
+            else
+            {
+                ScreeningStack.Visibility = Visibility.Collapsed;
+                DetailsStack.Visibility = Visibility.Visible;
+                GroupSizeSelection.Items.Clear();
+
+                Screening selectedScreening = ScreeningsListBox.SelectedItem as Screening;
+                int groupSize = 0;
+
+                for (int i = 0; i < selectedScreening.Screen.Cols; i++)
+                {
+                    groupSize++;
+
+                    GroupSizeSelection.Items.Add(groupSize);
+                }
+                GroupSizeSelection.SelectedIndex = 0;
+            }
         }
     }
 }

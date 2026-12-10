@@ -45,7 +45,8 @@
                     Cursor="Hand"
                     Content="Search"
                     Padding="10,0,10,0"
-                    Margin="0,10,0,0"/>
+                    Margin="0,10,0,0"
+                    IsDefault="True"/>
 
             <Button x:Name="ResetButton"
                     Click="Reset_Click"
