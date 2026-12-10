@@ -102,8 +102,25 @@ namespace Cinema
             {
                 SeatSelStack.Visibility= Visibility.Collapsed;
                 BookingConformationStack.Visibility= Visibility.Visible;
-                BookingConformationText.Text = App.Cinema1.CreateBooking();
+                BookingConformationText.Text = App.Cinema1.CreateBooking(ScreeningsListBox.SelectedItem as Screening, BookingNameTextbox.Text, (int)GroupSizeSelection.SelectedItem, (char)RowSelection.SelectedItem, (int)SeatSelection.SelectedItem);
             }
         }
+
+        private void ContinueConfirmation_Click(object sender, RoutedEventArgs e)
+        {
+            this.NavigationService.Navigate(new Home());
+        }
+
+        private void BackDetails_Click(object sender, RoutedEventArgs e)
+        {
+            DetailsStack.Visibility= Visibility.Collapsed;
+            ScreeningStack.Visibility= Visibility.Visible;
+        }
+
+        private void BackSeatSel_Click(object sender, RoutedEventArgs e)
+        {
+            SeatSelStack.Visibility = Visibility.Collapsed;
+            DetailsStack.Visibility = Visibility.Visible;
+        }  
     }
 }

@@ -204,10 +204,8 @@ namespace Cinema
             return results;
         }
 
-        public string CreateBooking(int screeningNumber, string customerName, int numOfPeople, char row, int col)
+        public string CreateBooking(Screening screening, string customerName, int numOfPeople, char row, int col)
         {
-
-            Screening screening = Screenings[screeningNumber - 1];
 
             row = char.ToUpper(row);
 

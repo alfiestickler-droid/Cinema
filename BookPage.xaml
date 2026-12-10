@@ -33,6 +33,8 @@
 
 
         <StackPanel x:Name="ScreeningStack" Grid.Row="1" Visibility="Collapsed">
+
+                
             <TextBlock Text="Pick a screening"
                        HorizontalAlignment="Center"
                        Background="#010863"
@@ -56,14 +58,26 @@
 
         </StackPanel>
 
-        <StackPanel x:Name="DetailsStack" Grid.Row="1" Visibility="Collapsed">
-            <TextBlock Text="Enter Details"
-               HorizontalAlignment="Center"
-               Background="#010863"
-               Foreground="White"
-               FontSize="25"
-               Margin="0,20,0,0"
-               Padding="10"/>
+        <StackPanel x:Name="DetailsStack" Grid.Row="1" Visibility="Visible">
+
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,300,0">
+                    
+                    <Button x:Name="BackDetails"
+                            Content="Back"
+                            Margin="10,30,190,10"
+                            Padding="10"
+                            Width="90" 
+                            Click="BackDetails_Click"/>
+
+                    <TextBlock Text="Enter Details"
+                               Background="#010863"
+                               Foreground="White"
+                               FontSize="25"
+                               Margin="0,20,0,0"
+                               Padding="10"/>
+                </StackPanel>
+
+                
 
             <StackPanel Orientation="Horizontal" Margin="15" HorizontalAlignment="Center">
                 <TextBlock Text="Name"
@@ -100,14 +114,23 @@
 
         </StackPanel>
 
-            <StackPanel x:Name="SeatSelStack" Grid.Row="1" Visibility="Visible">
-                <TextBlock Text="Select Seats"
-                           HorizontalAlignment="Center"
-                           Background="#010863"
-                           Foreground="White"
-                           FontSize="25"
-                           Margin="0,20"
-                           Padding="10"/>
+            <StackPanel x:Name="SeatSelStack" Grid.Row="1" Visibility="Collapsed">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,300,0">
+
+                    <Button x:Name="BackSeatSel"
+                            Content="Back"
+                            Margin="10,30,190,10"
+                            Padding="10"
+                            Width="90" 
+                            Click="BackSeatSel_Click"/>
+
+                    <TextBlock Text="Select Seats"
+               Background="#010863"
+               Foreground="White"
+               FontSize="25"
+               Margin="0,20,0,0"
+               Padding="10"/>
+                </StackPanel>
 
                 <TextBlock x:Name="SeatSelMap" 
                            Width="Auto"
@@ -160,7 +183,13 @@
                            HorizontalAlignment="Center"
                            Padding="10"
                            FontSize="15"/>
-            
+
+                <Button x:Name="ContinueConfirmation"
+        Content="Continue"
+        Margin="10"
+        Padding="10"
+        Width="90" Click="ContinueConfirmation_Click"/>
+
             </StackPanel>
 
         </Grid>
