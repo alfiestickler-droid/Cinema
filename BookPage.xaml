@@ -32,7 +32,7 @@
                    Margin="0,20,0,0"/>
 
 
-        <StackPanel x:Name="ScreeningStack" Grid.Row="1" Visibility="Collapsed">
+        <StackPanel x:Name="ScreeningStack" Grid.Row="1" Visibility="Visible">
             <TextBlock Text="Pick a screening"
                        HorizontalAlignment="Center"
                        Background="#010863"
@@ -96,45 +96,26 @@
             Content="Continue"
             Margin="10"
             Padding="10"
-            Width="90"/>
+            Width="90" Click="ContinueDetails_Click"/>
 
         </StackPanel>
 
-            <StackPanel x:Name="SeatSelStack" Grid.Row="1" Visibility="Visible">
-                <TextBlock Text="Enter Details"
-       HorizontalAlignment="Center"
-       Background="#010863"
-       Foreground="White"
-       FontSize="25"
-       Margin="0,20,0,0"
-       Padding="10"/>
+            <StackPanel x:Name="SeatSelStack" Grid.Row="1" Visibility="Collapsed">
+                <TextBlock Text="Select Seats"
+                           HorizontalAlignment="Center"
+                           Background="#010863"
+                           Foreground="White"
+                           FontSize="25"
+                           Margin="0,20"
+                           Padding="10"/>
 
-                <StackPanel Orientation="Horizontal" Margin="15" HorizontalAlignment="Center">
-                    <TextBlock Text="Name"
-                   Background="#010863"
-                   Foreground="White"
-                   FontSize="15"
-                   Padding="10,5"
-                   Margin="0,0,10,0"/>
-
-                    <TextBox x:Name="SeatSelNameTextbox"
-                 Width="250"/>
-                </StackPanel>
-
-                <StackPanel Orientation="Horizontal" Margin="15" HorizontalAlignment="Center">
-                    <TextBlock Text="Group Size"
-                               Background="#010863"
-                               Foreground="White"
-                               FontSize="15"
-                               Padding="10,5"
-                               Margin="0,0,10,0"/>
-
-                    <ComboBox x:Name="SeatSelection">
-
-                    </ComboBox>
-
-
-                </StackPanel>
+                <TextBlock x:Name="SeatSelMap" 
+                           Width="Auto"
+                           Background="#010863"
+                           Foreground="White"
+                           HorizontalAlignment="Center"
+                           Padding="10"
+                           FontFamily="Consolas"/> <!--Keeps map straight as every char is same size-->
 
                 <Button x:Name="ContinueSeatSel"
                         Content="Continue"

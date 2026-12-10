@@ -28,6 +28,7 @@ namespace Cinema
         public string ShowSeats()
         {
             char[] rowLetters = new char[Screen.Rows];
+            
 
             for (int i = 0; i < Screen.Rows; i++)
             {
@@ -35,7 +36,7 @@ namespace Cinema
             }
 
 
-            string seatingPlan = $"          {Screen.Name}\n";
+            string seatingPlan = $"               {Screen.Name}\n";
 
             for (int row = 0; row < Seating.GetLength(0); row++)
             {
@@ -45,11 +46,11 @@ namespace Cinema
                 {
                     if (Seating[row, col])
                     {
-                        seatingPlan += "X ";
+                        seatingPlan += "X  ";
                     }
                     else
                     {
-                        seatingPlan += "O ";
+                        seatingPlan += "O  ";
                     }
                 }
                 if (row <= 1)
@@ -65,6 +66,23 @@ namespace Cinema
                     seatingPlan += "   Standard £10.35";
                 }
             }
+
+            seatingPlan += "\n\n   ";
+
+            for(int i = 0; i < Screen.Cols; i++)
+            {
+                if(i > 7)
+                {
+                    seatingPlan += $"{(i + 1)} ";
+                }
+                else
+                {
+                    seatingPlan += $"{(i + 1)}  ";
+                }
+                
+            }
+
+
 
             return seatingPlan;
         }

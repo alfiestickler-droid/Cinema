@@ -26,6 +26,7 @@ namespace Cinema
 
         private void ContinueScreening_Click(object sender, RoutedEventArgs e)
         {
+            
 
             if(ScreeningsListBox.SelectedItem == null)
             {
@@ -51,6 +52,25 @@ namespace Cinema
                     GroupSizeSelection.Items.Add(groupSize);
                 }
                 GroupSizeSelection.SelectedIndex = 0;
+            }
+        }
+
+        private void ContinueDetails_Click(object sender, RoutedEventArgs e)
+        {
+            if(string.IsNullOrWhiteSpace(BookingNameTextbox.Text))
+            {
+                MessageBox.Show(
+                    "Must type a name to continue",
+                    "Error",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Error);
+            }
+            else
+            {
+                DetailsStack.Visibility= Visibility.Collapsed;
+                SeatSelStack.Visibility = Visibility.Visible;
+                Screening selectedScreening = ScreeningsListBox.SelectedItem as Screening;
+                SeatSelMap.Text = selectedScreening.ShowSeats();
             }
         }
     }
