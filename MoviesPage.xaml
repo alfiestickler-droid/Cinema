@@ -59,7 +59,6 @@
 
         <TextBox x:Name="listOfMovies"
                  Grid.Row="2"
-                 Width="500"
                  Margin="30"
                  VerticalScrollBarVisibility="Auto"
                  HorizontalScrollBarVisibility="Auto"

@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Cinema"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
+        Title="MainWindow" MinHeight="450" MinWidth="800">
     <Grid>
 
         <Grid.RowDefinitions>
@@ -13,14 +13,14 @@
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <StackPanel Grid.Row="0" Orientation="Horizontal" Background="#010863">
+        <Grid Background="#010863">
+        <StackPanel Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Center">
 
-            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+            
                 <Button x:Name="home"
                         Content="Home"
                         FontSize="20"
                         Height="50"
-                        Width="90"
                         Margin="40,0,0,0"
                         Click="homePage_Click"
                         Cursor="Hand"/>
@@ -34,7 +34,7 @@
                         Click="MovieListPage_Click"
                         Cursor="Hand"/>
                 
-            </StackPanel>
+            
             
 
             <TextBlock Text="Cinema"
@@ -47,7 +47,7 @@
                        HorizontalAlignment="Center"/>
 
 
-            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+            
                 <Button x:Name="schedule"
                         Content="Schedule"
                         FontSize="20"
@@ -65,10 +65,11 @@
                         Margin="20,0,0,0"
                         Click="BookPage_Click"
                         Cursor="Hand"/>
-            </StackPanel>
+            
             
 
         </StackPanel>
+        </Grid>
 
         <Frame x:Name="MainFrame" Grid.Row="1" NavigationUIVisibility="Hidden" Background="#4cc8ed"/>
 
