@@ -9,6 +9,26 @@
       Title="BookPage">
 
     <Grid>
-        <TextBlock Text="Book"/>
+
+        <Grid.RowDefinitions>
+            
+            <RowDefinition Height="Auto"/> 
+            <!--Title-->
+            <RowDefinition Height="Auto"/>
+            <!--Screening select-->
+            <RowDefinition Height="Auto"/>
+            <!--Screening select-->
+
+        </Grid.RowDefinitions>
+        
+        <TextBlock Text="Screenings"
+                   Grid.Row="0"
+                   FontSize="40"
+                   FontWeight="Bold"
+                   HorizontalAlignment="Center"
+                   Padding="10"
+                   Background="#010863"
+                   Foreground="White"
+                   Margin="0,20,0,0"/>
     </Grid>
 </Page>

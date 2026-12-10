@@ -158,6 +158,10 @@ namespace Cinema
                     results += $"{movie.ToString()}\n";
                 }
             }
+            if (results == "")
+            {
+                return "No movie found";
+            }
             return results;
         }
 
@@ -173,6 +177,10 @@ namespace Cinema
                     results += $"{movie.ToString()}\n";
                 }
             }
+            if (results == "")
+            {
+                return "No movie found";
+            }
             return results;
         }
 
@@ -187,6 +195,11 @@ namespace Cinema
                 {
                     results += $"{movie.ToString()}\n";
                 }
+            }
+
+            if (results == "")
+            {
+                return "No movie found";
             }
             return results;
         }

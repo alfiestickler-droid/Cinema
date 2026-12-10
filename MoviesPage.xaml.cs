@@ -24,6 +24,30 @@ namespace Cinema
             listOfMovies.Text = App.Cinema1.GetMovies();
         }
 
+        private void Search_Click(object sender, RoutedEventArgs e)
+        {
+            if (string.IsNullOrWhiteSpace(SearchTextBox.Text))
+            {
+                listOfMovies.Text = App.Cinema1.GetMovies();
+            }
+            else if (SearchByCombo.SelectedIndex == 0)
+            {
+                listOfMovies.Text = App.Cinema1.SearchMoviesTitle(SearchTextBox.Text);
+            }
+            else if (SearchByCombo.SelectedIndex == 1)
+            {
+                listOfMovies.Text = App.Cinema1.SearchMoviesGenre(SearchTextBox.Text);
+            }
+            else if(SearchByCombo.SelectedIndex == 2)
+            {
+                listOfMovies.Text = App.Cinema1.SearchMoviesAgeRating(SearchTextBox.Text);
+            }
+        }
 
+        private void Reset_Click(object sender, RoutedEventArgs e)
+        {
+            SearchTextBox.Text = string.Empty;
+            listOfMovies.Text = App.Cinema1.GetMovies();
+        }
     }
 }
