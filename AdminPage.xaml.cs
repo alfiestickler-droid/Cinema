@@ -33,6 +33,17 @@ namespace Cinema
             AddScreenStack.Visibility = Visibility.Collapsed;
             AddScreenConfirmationStack.Visibility = Visibility.Collapsed;
             AddScreenTitle.Visibility = Visibility.Collapsed;
+            RemoveScreenStack.Visibility = Visibility.Collapsed;
+            RemoveScreenConfirmationStack.Visibility = Visibility.Collapsed;
+            RemoveScreenTitle.Visibility = Visibility.Collapsed;
+            AddScreeningStack.Visibility = Visibility.Collapsed;
+            AddScreeningConfirmationStack.Visibility = Visibility.Collapsed;
+            AddScreeningTitle.Visibility = Visibility.Collapsed;
+            RemoveScreeningStack.Visibility = Visibility.Collapsed;
+            RemoveScreeningConfirmationStack.Visibility = Visibility.Collapsed;
+            RemoveScreeningTitle.Visibility = Visibility.Collapsed;
+            RevenueStack.Visibility = Visibility.Collapsed;
+            RevenueTitle.Visibility = Visibility.Collapsed;
         }
 
         private void CheckPassword_Click(object sender, RoutedEventArgs e)
@@ -65,6 +76,17 @@ namespace Cinema
             AddScreenStack.Visibility = Visibility.Collapsed;
             AddScreenConfirmationStack.Visibility = Visibility.Collapsed;
             AddScreenTitle.Visibility = Visibility.Collapsed;
+            RemoveScreenStack.Visibility = Visibility.Collapsed;
+            RemoveScreenConfirmationStack.Visibility = Visibility.Collapsed;
+            RemoveScreenTitle.Visibility = Visibility.Collapsed;
+            AddScreeningStack.Visibility = Visibility.Collapsed;
+            AddScreeningConfirmationStack.Visibility = Visibility.Collapsed;
+            AddScreeningTitle.Visibility = Visibility.Collapsed;
+            RemoveScreeningStack.Visibility = Visibility.Collapsed;
+            RemoveScreeningConfirmationStack.Visibility = Visibility.Collapsed;
+            RemoveScreeningTitle.Visibility = Visibility.Collapsed;
+            RevenueStack.Visibility = Visibility.Collapsed;
+            RevenueTitle.Visibility = Visibility.Collapsed;
         }
 
         private void ConfirmAddMovie_Click(object sender, RoutedEventArgs e)
@@ -126,6 +148,60 @@ namespace Cinema
             
         }
 
+        private void ConfirmRemoveScreen_Click(object sender, RoutedEventArgs e)
+        {
+            if (ListOfScreens.SelectedIndex == null)
+            {
+                MessageBox.Show(
+                    "Must Select a Screen",
+                    "Error",
+                    MessageBoxButton.OK, MessageBoxImage.Exclamation);
+            }
+            else
+            {
+                RemoveScreenStack.Visibility = Visibility.Collapsed;
+                RemoveScreenConfirmationStack.Visibility = Visibility.Visible;
+                RemoveScreenConformationText.Text = App.Cinema1.RemoveScreen(ListOfScreens.SelectedItem as CinemaScreen);
+            }
+        }
+
+        private void ConfirmAddScreening_Click(object sender, RoutedEventArgs e)
+        {
+            bool timeCorrect = TimeOnly.TryParse(AddScreeningTimeTextbox.Text, out TimeOnly time);
+
+            if(!timeCorrect || AddScreeningMovieCombo == null || AddScreeningScreenCombo == null)
+            {
+                MessageBox.Show(
+                   "All inputs must be filled correctly",
+                   "Error",
+                   MessageBoxButton.OK, MessageBoxImage.Warning);
+            }
+            else
+            {
+                AddScreeningStack.Visibility = Visibility.Collapsed;
+                AddScreeningConfirmationStack.Visibility = Visibility.Visible;
+
+                AddScreeningConformationText.Text = App.Cinema1.AddScreening(AddScreeningMovieCombo.SelectedItem as Movie, AddScreeningScreenCombo.SelectedItem as CinemaScreen, time);
+            }
+        }
+
+        private void ConfirmRemoveScreening_Click(object sender, RoutedEventArgs e)
+        {
+            if (ListOfScreenings.SelectedIndex == null)
+            {
+                MessageBox.Show(
+                    "Must Select a Screening",
+                    "Error",
+                    MessageBoxButton.OK, MessageBoxImage.Exclamation);
+            }
+            else
+            {
+                RemoveScreeningStack.Visibility = Visibility.Collapsed;
+                RemoveScreeningConfirmationStack.Visibility = Visibility.Visible;
+                RemoveScreeningConformationText.Text = App.Cinema1.RemoveScreening(ListOfScreenings.SelectedItem as Screening);
+            }
+        }
+
         private void AddMovie_Click(object sender, RoutedEventArgs e)
         {
             AddMovieStack.Visibility = Visibility.Visible;
@@ -150,22 +226,35 @@ namespace Cinema
 
         private void RemoveScreen_Click(object sender, RoutedEventArgs e)
         {
-
+            ListOfScreens.ItemsSource = App.Cinema1.Screens;
+            RemoveScreenStack.Visibility = Visibility.Visible;
+            OptionsStack.Visibility= Visibility.Collapsed;
+            RemoveScreenTitle.Visibility= Visibility.Visible;
         }
 
         private void AddScreening_Click(object sender, RoutedEventArgs e)
         {
-
+            AddScreeningMovieCombo.ItemsSource = App.Cinema1.Movies;
+            AddScreeningScreenCombo.ItemsSource = App.Cinema1.Screens;
+            AddScreeningStack.Visibility = Visibility.Visible;
+            AddScreeningTitle.Visibility = Visibility.Visible;
+            OptionsStack.Visibility = Visibility.Collapsed;
         }
 
         private void RemoveScreening_Click(object sender, RoutedEventArgs e)
         {
-
+            ListOfScreenings.ItemsSource = App.Cinema1.Screenings;
+            RemoveScreeningStack.Visibility = Visibility.Visible;
+            OptionsStack.Visibility = Visibility.Collapsed;
+            RemoveScreeningTitle.Visibility = Visibility.Visible;
         }
 
         private void RevenueReport_Click(object sender, RoutedEventArgs e)
         {
-
+            RevenueText.Text = App.Cinema1.GetRevenueReport();
+            RevenueStack.Visibility = Visibility.Visible;
+            RevenueTitle.Visibility = Visibility.Visible;
+            OptionsStack.Visibility = Visibility.Collapsed;
         }
 
         
