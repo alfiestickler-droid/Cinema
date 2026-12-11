@@ -25,7 +25,14 @@ namespace Cinema
             AdminMenuButton.Visibility = Visibility.Collapsed;
             OptionsStack.Visibility = Visibility.Collapsed;
             AddMovieStack.Visibility = Visibility.Collapsed;
+            AddMovieConfirmationStack.Visibility = Visibility.Collapsed;
+            AddMovieTitle.Visibility = Visibility.Collapsed;
             RemoveMovieStack.Visibility = Visibility.Collapsed;
+            RemoveMovieConfirmationStack.Visibility = Visibility.Collapsed;
+            RemoveMovieTitle.Visibility = Visibility.Collapsed;
+            AddScreenStack.Visibility = Visibility.Collapsed;
+            AddScreenConfirmationStack.Visibility = Visibility.Collapsed;
+            AddScreenTitle.Visibility = Visibility.Collapsed;
         }
 
         private void CheckPassword_Click(object sender, RoutedEventArgs e)
@@ -50,6 +57,14 @@ namespace Cinema
         {
             OptionsStack.Visibility = Visibility.Visible;
             AddMovieStack.Visibility = Visibility.Collapsed;
+            AddMovieConfirmationStack.Visibility = Visibility.Collapsed;
+            AddMovieTitle.Visibility = Visibility.Collapsed;
+            RemoveMovieStack.Visibility = Visibility.Collapsed;
+            RemoveMovieConfirmationStack.Visibility = Visibility.Collapsed;
+            RemoveMovieTitle.Visibility= Visibility.Collapsed;
+            AddScreenStack.Visibility = Visibility.Collapsed;
+            AddScreenConfirmationStack.Visibility = Visibility.Collapsed;
+            AddScreenTitle.Visibility = Visibility.Collapsed;
         }
 
         private void ConfirmAddMovie_Click(object sender, RoutedEventArgs e)
@@ -64,9 +79,11 @@ namespace Cinema
                     "Error",
                     MessageBoxButton.OK, MessageBoxImage.Warning);
             }
-            else
+            else //TODO age rating not coming up on new movie
             {
-                BookingConformationText.Text = App.Cinema1.AddMovie(AddMovieTitleTextbox.Text, AddMovieGenreTextbox.Text, durationInt, (string)AddMovieAgeRatingCombo.SelectedItem);
+                BookingConformationText.Text = App.Cinema1.AddMovie(AddMovieTitleTextbox.Text, AddMovieGenreTextbox.Text, durationInt, AddMovieAgeRatingCombo.SelectedItem as string);
+                AddMovieConfirmationStack.Visibility = Visibility.Visible;
+                AddMovieStack.Visibility= Visibility.Collapsed;
             }
         }
 
@@ -87,10 +104,33 @@ namespace Cinema
             }
         }
 
+        private void ConfirmAddScreen_Click(object sender, RoutedEventArgs e)
+        {
+
+            bool rowsIntCorrect = int.TryParse(AddMovieDurationTextbox.Text, out int rowsInt);
+            bool colIntCorrect = int.TryParse(AddMovieDurationTextbox.Text, out int colInt);
+
+            if(!rowsIntCorrect || !colIntCorrect || string.IsNullOrWhiteSpace(AddScreenTitleTextbox.Text))
+            {
+                MessageBox.Show(
+                   "All inputs must be filled correctly",
+                   "Error",
+                   MessageBoxButton.OK, MessageBoxImage.Warning);
+            }
+            else
+            {
+                AddScreenStack.Visibility = Visibility.Collapsed;
+                AddScreenConfirmationStack.Visibility = Visibility.Visible;
+                AddScreenConformationText.Text = App.Cinema1.AddScreen(AddScreenTitleTextbox.Text, rowsInt, colInt);
+            }
+            
+        }
+
         private void AddMovie_Click(object sender, RoutedEventArgs e)
         {
             AddMovieStack.Visibility = Visibility.Visible;
             OptionsStack.Visibility = Visibility.Collapsed;
+            AddMovieTitle.Visibility = Visibility.Visible;
         }
 
         private void RemoveMovie_Click(object sender, RoutedEventArgs e)
@@ -98,11 +138,14 @@ namespace Cinema
             ListOfMovies.ItemsSource = App.Cinema1.Movies;
             RemoveMovieStack.Visibility = Visibility.Visible;
             OptionsStack.Visibility = Visibility.Collapsed;
+            RemoveMovieTitle.Visibility = Visibility.Visible;
         }
 
         private void AddScreen_Click(object sender, RoutedEventArgs e)
         {
-
+            AddScreenStack.Visibility = Visibility.Visible;
+            AddScreenTitle.Visibility = Visibility.Visible;
+            OptionsStack.Visibility = Visibility.Collapsed;
         }
 
         private void RemoveScreen_Click(object sender, RoutedEventArgs e)
