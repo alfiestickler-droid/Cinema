@@ -49,7 +49,7 @@ namespace Cinema
 
         private void Admin_Click(object sender, RoutedEventArgs e)
         {
-
+            MainFrame.Navigate (new AdminPage());
         }
     }
 
