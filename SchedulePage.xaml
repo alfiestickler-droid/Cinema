@@ -26,16 +26,42 @@
            Foreground="White"
            Margin="0,20,0,0"/>
 
-        <TextBox x:Name="listOfScreenings"
-         Grid.Row="1"
-         Width="500"
-         Margin="30"
-         VerticalScrollBarVisibility="Auto"
-         HorizontalScrollBarVisibility="Auto"
-         Background="#010863"
-         Foreground="White"
-         Padding="20"
-         FontSize="15"
-                 IsReadOnly="True"/>
+        <StackPanel x:Name="ScreeningsListStack" Grid.Row="1" Visibility="Collapsed">
+            
+            <ListBox x:Name="ScreeningsListBox"
+                     Height="200"
+                     Width="500"
+                     ScrollViewer.VerticalScrollBarVisibility="Auto"
+                     Background="#010863"
+                     Foreground="White"
+                     Margin="0,20"/>
+
+            <Button x:Name="ContinueScreening"
+                    Content="View Seating"
+                    Margin="10"
+                    Padding="10"
+                    Width="90" Click="ContinueScreening_Click"/>
+
+        </StackPanel>
+
+        <StackPanel x:Name="SeatingMapStack" Grid.Row="1" Visibility="Visible">
+
+            <TextBlock x:Name="SeatSelMap" 
+           Width="Auto"
+           Background="#010863"
+           Foreground="White"
+           HorizontalAlignment="Center"
+           Padding="10"
+           FontFamily="Consolas"
+                       Margin="20"/>
+
+            <Button x:Name="BackSeatSel"
+        Content="Back"
+        Padding="10"
+        Width="90" 
+        Click="BackSeatSel_Click"/>
+
+        </StackPanel>
+        
     </Grid>
 </Page>
