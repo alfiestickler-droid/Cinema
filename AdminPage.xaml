@@ -11,8 +11,12 @@
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
+
         </Grid.RowDefinitions>
+
+        
 
         <TextBlock Text="Admin"
                    Grid.Row="0"
@@ -33,7 +37,7 @@
                            Padding="10,5"
                            Margin="0,0,10,0"/>
 
-                <TextBox x:Name="BookingNameTextbox"
+                <TextBox x:Name="PasswordTextbox"
                          Width="250"/>
 
                 <Button x:Name="SearchButton"
@@ -46,7 +50,52 @@
             </StackPanel>
         </StackPanel>
 
-        <StackPanel Grid.Row="1" x:Name="OptionsStack" Visibility="Visible">
+        
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,300,0" Grid.Row="1">
+
+                <Button 
+                        Content="Admin Menu"
+                        Margin="10,30,140,20"
+                        Padding="10"
+                        Width="90" 
+                        Click="AdminMenu_Click"
+                    Visibility="Visible"/>
+
+                <TextBlock Text="Add Movie"
+                           Background="#010863"
+                           Foreground="White"
+                           FontSize="25"
+                           Margin="0,20"
+                           Padding="10"
+                           Visibility="Collapsed"/>
+
+            <TextBlock Text="Add Confirmation"
+           Background="#010863"
+           Foreground="White"
+           FontSize="25"
+           Margin="0,20"
+           Padding="10"
+           Visibility="Collapsed"/>
+
+            <TextBlock Text="Remove Confirmation"
+                       Background="#010863"
+                       Foreground="White"
+                       FontSize="25"
+                       Margin="0,20"
+                       Padding="10"
+                       Visibility="Collapsed"/>
+
+
+        </StackPanel>
+
+        
+
+        <StackPanel Grid.Row="2" x:Name="OptionsStack" Visibility="Collapsed">
+            
+            
+            
+            
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
                 <Button 
                         Content="Add Movie"
@@ -105,6 +154,99 @@
 
                
             </StackPanel>
+
+        </StackPanel>
+
+        <StackPanel Grid.Row="2" x:Name="AddMovieStack" Visibility="Visible">
+
+            <Grid Grid.Row="2">
+
+                <Grid.ColumnDefinitions>
+
+                    <ColumnDefinition Width="3*"/>
+                    <ColumnDefinition Width="5*"/>
+
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" HorizontalAlignment="Right">
+
+                    <TextBlock Text="Title"
+           Background="#010863"
+           Foreground="White"
+           FontSize="15"
+           Padding="10,5"
+           Margin="0,0,0,10"/>
+
+                    <TextBlock Text="Genre"
+                               Background="#010863"
+                               Foreground="White"
+                               FontSize="15"
+                               Padding="10,5"
+                               Margin="0,0,0,10"/>
+
+                    <TextBlock Text="Duration (mins)"
+           Background="#010863"
+           Foreground="White"
+           FontSize="15"
+           Padding="10,5"
+           Margin="0,0,0,10"/>
+
+                    <TextBlock Text="Age Rating"
+                               Background="#010863"
+                               Foreground="White"
+                               FontSize="15"
+                               Padding="10,5"
+                               Margin="0,0,0,0"/>
+
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" HorizontalAlignment="Left">
+
+                    <TextBox x:Name="AddMovieTitleTextbox"
+                             Width="250"
+                             Height="29.95"
+                             Margin="0,0,0,10"/>
+
+                    <TextBox x:Name="AddMovieGenreTextbox"
+                             Width="250"
+                             Height="29.95"
+                             Margin="0,0,0,10"/>
+
+                    <TextBox x:Name="AddMovieDurationTextbox"
+                             Width="250"
+                             Height="29.95"
+                             Margin="0,0,0,10"/>
+
+                    <ComboBox Height="29.95" x:Name="AddMovieAgeRatingCombo">
+
+                        <ComboBoxItem Content="U"/>
+                        <ComboBoxItem Content="PG"/>
+                        <ComboBoxItem Content="12A"/>
+                        <ComboBoxItem Content="15"/>
+                        <ComboBoxItem Content="18"/>
+
+                    </ComboBox>
+                </StackPanel>
+            </Grid>
+
+            <Button Content="Add Movie" 
+                    Click="ConfirmAddMovie_Click"
+                    Padding="10"
+                    Width="90"
+                    Margin="0,20"/>
+                
+                </StackPanel>
+
+        <StackPanel x:Name="AddMovieConfirmation" Grid.Row="2" Visibility="Collapsed">
+
+            <TextBlock x:Name="BookingConformationText" 
+                       Width="Auto"
+                       Background="#010863"
+                       Foreground="White"
+                       HorizontalAlignment="Center"
+                       Padding="10"
+                       FontSize="19"
+                       Margin="0,0,0,10"/>
 
         </StackPanel>
 
