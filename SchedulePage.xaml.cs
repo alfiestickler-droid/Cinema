@@ -28,10 +28,23 @@ namespace Cinema
 
         private void ContinueScreening_Click(object sender, RoutedEventArgs e)
         {
-            SeatingMapStack.Visibility = Visibility.Visible;
-            ScreeningsListStack.Visibility = Visibility.Collapsed;
+
             Screening selectedScreening = ScreeningsListBox.SelectedItem as Screening;
-            SeatSelMap.Text = selectedScreening.ShowSeats();
+
+            if(selectedScreening == null)
+            {
+                MessageBox.Show(
+                    "Must Select a Screening",
+                    "Error",
+                    MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+            else
+            {
+                SeatingMapStack.Visibility = Visibility.Visible;
+                ScreeningsListStack.Visibility = Visibility.Collapsed;
+                SeatSelMap.Text = selectedScreening.ShowSeats();
+            }
+            
         }
 
         private void BackSeatSel_Click(object sender, RoutedEventArgs e)

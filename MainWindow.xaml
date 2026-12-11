@@ -35,14 +35,14 @@
                         Click="MovieListPage_Click"
                         Cursor="Hand"/>
 
-                <!--<Button x:Name="NA"
-                        Content="Movies"
+                <Button x:Name="Admin"
+                        Content="Admin"
                         FontSize="20"
                         Height="50"
                         Width="90"
                         Margin="10,0,0,0"
-                        Click="NA_Click"
-                        Cursor="Hand"/>-->
+                        Click="Admin_Click"
+                        Cursor="Hand"/>
 
 
 

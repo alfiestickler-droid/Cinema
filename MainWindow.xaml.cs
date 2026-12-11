@@ -46,6 +46,11 @@ namespace Cinema
         {
             MainFrame.Navigate(new CancelPage());
         }
+
+        private void Admin_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
     }
 
    
