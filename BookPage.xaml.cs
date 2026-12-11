@@ -103,6 +103,16 @@ namespace Cinema
                 SeatSelStack.Visibility= Visibility.Collapsed;
                 BookingConformationStack.Visibility= Visibility.Visible;
                 BookingConformationText.Text = App.Cinema1.CreateBooking(ScreeningsListBox.SelectedItem as Screening, BookingNameTextbox.Text, (int)GroupSizeSelection.SelectedItem, (char)RowSelection.SelectedItem, (int)SeatSelection.SelectedItem);
+                if (BookingConformationText.Text == "Not enough seats in row for size of your group" || BookingConformationText.Text == "One or more of these seats are already booked")
+                {
+                    BookingConformationStack.Visibility = Visibility.Collapsed;
+                    SeatSelStack.Visibility = Visibility.Visible;
+                    MessageBox.Show(
+                        BookingConformationText.Text,
+                        "Error",
+                        MessageBoxButton.OK,
+                        MessageBoxImage.Error);
+                }
             }
         }
 

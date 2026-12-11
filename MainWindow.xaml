@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Cinema"
         mc:Ignorable="d"
-        Title="MainWindow" MinHeight="450" MinWidth="800">
+        Title="MainWindow" MinHeight="450" MinWidth="820">
     <Grid>
 
         <Grid.RowDefinitions>
@@ -21,7 +21,8 @@
                         Content="Home"
                         FontSize="20"
                         Height="50"
-                        Margin="40,0,0,0"
+                        Width="90"
+                        Margin="10,0,0,0"
                         Click="homePage_Click"
                         Cursor="Hand"/>
 
@@ -30,19 +31,28 @@
                         FontSize="20"
                         Height="50"
                         Width="90"
-                        Margin="20,0,0,0"
+                        Margin="10,0,0,0"
                         Click="MovieListPage_Click"
                         Cursor="Hand"/>
-                
-            
-            
 
-            <TextBlock Text="Cinema"
+                <!--<Button x:Name="NA"
+                        Content="Movies"
+                        FontSize="20"
+                        Height="50"
+                        Width="90"
+                        Margin="10,0,0,0"
+                        Click="NA_Click"
+                        Cursor="Hand"/>-->
+
+
+
+
+                <TextBlock Text="Cinema"
                        Foreground="White"
                        Padding="10"
                        FontSize="50"
                        FontWeight="Bold"
-                       Margin="60,0,0,0"
+                       Margin="10,0,0,0"
                        Cursor="Hand"
                        HorizontalAlignment="Center"/>
 
@@ -53,7 +63,7 @@
                         FontSize="20"
                         Height="50"
                         Width="90"
-                        Margin="40,0,0,0"
+                        Margin="10,0,0,0"
                         Click="SchedulePage_Click"
                         Cursor="Hand"/>
 
@@ -62,13 +72,21 @@
                         FontSize="20"
                         Height="50"
                         Width="90"
-                        Margin="20,0,0,0"
+                        Margin="10,0,0,0"
                         Click="BookPage_Click"
                         Cursor="Hand"/>
-            
-            
 
-        </StackPanel>
+                <Button x:Name="cancel"
+                        Content="Cancel"
+                        FontSize="20"
+                        Height="50"
+                        Width="90"
+                        Margin="10,0,10,0"
+                        Click="CancelPage_Click"
+                        Cursor="Hand"/>
+
+
+            </StackPanel>
         </Grid>
 
         <Frame x:Name="MainFrame" Grid.Row="1" NavigationUIVisibility="Hidden" Background="#4cc8ed"/>
