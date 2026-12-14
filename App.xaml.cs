@@ -9,6 +9,8 @@ namespace Cinema
     /// </summary>
     public partial class App : Application
     {
+        public static string password = "Password1";
+
         public static FullCinema Cinema1 {  get; private set; }
 
         protected override void OnStartup(StartupEventArgs e)

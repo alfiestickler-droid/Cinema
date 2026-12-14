@@ -18,6 +18,8 @@ namespace Cinema
     /// </summary>
     public partial class AdminPage : Page
     {
+        
+
         public AdminPage()
         {
             InitializeComponent();
@@ -44,11 +46,13 @@ namespace Cinema
             RemoveScreeningTitle.Visibility = Visibility.Collapsed;
             RevenueStack.Visibility = Visibility.Collapsed;
             RevenueTitle.Visibility = Visibility.Collapsed;
+            CinemaOptionsStack.Visibility = Visibility.Collapsed;
+            CinemaOptionsTitle.Visibility = Visibility.Collapsed;
         }
 
         private void CheckPassword_Click(object sender, RoutedEventArgs e)
         {
-            if (PasswordTextbox.Text.Trim() == "Password1")
+            if (PasswordTextbox.Password.Trim() == App.password)
             {
                 PasswordStack.Visibility = Visibility.Collapsed;
                 OptionsStack.Visibility = Visibility.Visible;
@@ -87,6 +91,8 @@ namespace Cinema
             RemoveScreeningTitle.Visibility = Visibility.Collapsed;
             RevenueStack.Visibility = Visibility.Collapsed;
             RevenueTitle.Visibility = Visibility.Collapsed;
+            CinemaOptionsStack.Visibility = Visibility.Collapsed;
+            CinemaOptionsTitle.Visibility = Visibility.Collapsed;
         }
 
         private void ConfirmAddMovie_Click(object sender, RoutedEventArgs e)
@@ -94,16 +100,17 @@ namespace Cinema
             bool durationIntCorrect = int.TryParse(AddMovieDurationTextbox.Text, out int durationInt);
 
             if(string.IsNullOrWhiteSpace(AddMovieTitleTextbox.Text) || string.IsNullOrWhiteSpace(AddMovieGenreTextbox.Text) ||
-                string.IsNullOrWhiteSpace(AddMovieDurationTextbox.Text) || !durationIntCorrect || AddMovieAgeRatingCombo.SelectedIndex == null)
+                string.IsNullOrWhiteSpace(AddMovieDurationTextbox.Text) || !durationIntCorrect || AddMovieAgeRatingCombo.SelectedItem == null)
             {
                 MessageBox.Show(
                     "All inputs must be filled correctly",
                     "Error",
                     MessageBoxButton.OK, MessageBoxImage.Warning);
             }
-            else //TODO age rating not coming up on new movie
+            else
             {
-                BookingConformationText.Text = App.Cinema1.AddMovie(AddMovieTitleTextbox.Text, AddMovieGenreTextbox.Text, durationInt, AddMovieAgeRatingCombo.SelectedItem as string);
+
+                BookingConformationText.Text = App.Cinema1.AddMovie(AddMovieTitleTextbox.Text, AddMovieGenreTextbox.Text, durationInt, AddMovieAgeRatingCombo.Text);
                 AddMovieConfirmationStack.Visibility = Visibility.Visible;
                 AddMovieStack.Visibility= Visibility.Collapsed;
             }
@@ -257,6 +264,57 @@ namespace Cinema
             OptionsStack.Visibility = Visibility.Collapsed;
         }
 
-        
+        private void CinemaOptions_Click(object sender, RoutedEventArgs e)
+        {
+            CinemaOptionsStack.Visibility = Visibility.Visible;
+            CinemaOptionsTitle.Visibility = Visibility.Visible;
+            OptionsStack.Visibility = Visibility.Collapsed;
+        }
+
+        private void ConfirmCinemaName_Click(object sender, RoutedEventArgs e)
+        {
+            if (string.IsNullOrWhiteSpace(ChangeCinemaName.Text))
+            {
+                MessageBox.Show("Must type a name",
+                    "Error",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Exclamation);
+            }
+            else
+            {
+                App.Cinema1.Name = ChangeCinemaName.Text;
+
+                MessageBox.Show($"Cinema Name Changed to {ChangeCinemaName.Text}",
+                    "",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+
+                ChangeCinemaName.Clear();
+            }
+        }
+
+        private void ConfirmPassword_Click(object sender, RoutedEventArgs e)
+        {
+            if (string.IsNullOrWhiteSpace(ChangeAdminPassword.Text))
+            {
+                MessageBox.Show("Must type a new password",
+                    "Error",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Exclamation);
+
+
+            }
+            else
+            {
+                App.password = ChangeAdminPassword.Text;
+
+                MessageBox.Show("Password Changed",
+                    "",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+
+                ChangeAdminPassword.Clear();
+            }
+        }
     }
 }

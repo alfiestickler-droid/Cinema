@@ -37,7 +37,7 @@
                            Padding="10,5"
                            Margin="0,0,10,0"/>
 
-                <TextBox x:Name="PasswordTextbox"
+                <PasswordBox x:Name="PasswordTextbox"
                          Width="250"/>
 
                 <Button x:Name="SearchButton"
@@ -125,6 +125,15 @@
            Padding="10"
            Visibility="Collapsed"/>
 
+            <TextBlock Text="Cinema Options"
+                       x:Name="CinemaOptionsTitle"
+                       Background="#010863"
+                       Foreground="White"
+                       FontSize="25"
+                       Margin="0,20"
+                       Padding="10"
+                       Visibility="Visible"/>
+
 
         </StackPanel>
 
@@ -191,7 +200,13 @@
             Width="120" 
             Click="RevenueReport_Click"/>
 
-               
+                <Button 
+                       Content="Cinema Options"
+                       Margin="10"
+                       Padding="10"
+                       Width="120" 
+                       Click="CinemaOptions_Click"/>
+
             </StackPanel>
 
         </StackPanel>
@@ -610,6 +625,69 @@
             </StackPanel>
 
         </ScrollViewer>
+
+        <StackPanel x:Name="CinemaOptionsStack" Grid.Row="2" Visibility="Visible">
+
+            <Grid Grid.Row="2">
+
+                <Grid.ColumnDefinitions>
+
+                    <ColumnDefinition Width="3*"/>
+                    <ColumnDefinition Width="2*"/>
+                    <ColumnDefinition Width="2*"/>
+
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" HorizontalAlignment="Right">
+
+                    <TextBlock Text="Change Cinema Name"
+                   Background="#010863"
+                   Foreground="White"
+                   FontSize="15"
+                   Padding="10,5"
+                   Margin="0,0,0,10"/>
+
+                    <TextBlock Text="Change Admin Passowrd"
+                               Background="#010863"
+                               Foreground="White"
+                               FontSize="15"
+                               Padding="10,5"
+                               Margin="0,0,0,10"/>
+
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" HorizontalAlignment="Left">
+
+                    <TextBox x:Name="ChangeCinemaName"
+                             Width="250"
+                             Height="29.95"
+                             Margin="0,0,0,10"/>
+
+                    <TextBox x:Name="ChangeAdminPassword"
+                             Width="250"
+                             Height="29.95"
+                             Margin="0,0,0,10"/>
+
+                </StackPanel>
+
+                <StackPanel Grid.Column="2" HorizontalAlignment="Left">
+
+                    <Button x:Name="ConfirmCinemaName"
+                            Content="Confirm"
+                            Padding="5"
+                            Margin="0,0,0,10"
+                            Height="29.95" Click="ConfirmCinemaName_Click"/>
+
+                    <Button x:Name="ConfirmPassword"
+                            Content="Confirm"
+                            Padding="5"
+                            Height="29.95" Click="ConfirmPassword_Click"/>
+
+                </StackPanel>
+            </Grid>
+
+
+        </StackPanel>
         
     </Grid>
 </Page>

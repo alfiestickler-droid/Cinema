@@ -9,6 +9,6 @@
       Title="Home">
 
     <Grid>
-        <TextBlock Text="Home"/>
+        
     </Grid>
 </Page>
