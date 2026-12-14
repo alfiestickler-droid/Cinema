@@ -7,6 +7,7 @@ namespace Cinema
 {
     public class Screening
     {
+        private readonly string _connectionString;
         public Guid ID { get; set; } = Guid.NewGuid();
         public Guid MovieID { get; set; }
         public Movie Film { get; set; } = null!;
@@ -109,7 +110,7 @@ namespace Cinema
         }
 
 
-        public string CancelBooking(Booking booking)
+        public string CancelBooking(Booking booking, string connectionString = "Data Source=Cinema.db")
         {
             if (!booking.IsCancelled)
             {
@@ -128,7 +129,7 @@ namespace Cinema
                 }
                 
 
-                using CinemaDbContext db = new CinemaDbContext();
+                using CinemaDbContext db = new CinemaDbContext(connectionString);
                 Booking? dbBooking = db.Bookings.FirstOrDefault(b => b.ID == booking.ID);
                 Screening? dbScreening = db.Screenings.FirstOrDefault(s => s.ID == this.ID);
 

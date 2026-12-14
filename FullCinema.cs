@@ -7,64 +7,16 @@ namespace Cinema
 {
     public class FullCinema
     {
-        public List<Movie> Movies
-        {
-            get
-            {
-                using CinemaDbContext db = new CinemaDbContext();
-                return db.Movies.ToList();
-            }
-        }
-        public  List<CinemaScreen> Screens
-        {
-            get
-            {
-                using CinemaDbContext db = new CinemaDbContext();
-                return db.Screens.ToList();
-            }
-        }
-        public List<Screening> Screenings
-        {
-            get
-            {
-                using CinemaDbContext db = new CinemaDbContext();
-                List<Screening> screenings = db.Screenings
-                    .Include(s => s.Film)
-                    .Include(s => s.Screen)
-                    .ToList()
-                    .OrderBy(s => s.Time)
-                    .ToList();
 
-                var allActiveBookings = db.Bookings.Where(b => !b.IsCancelled).ToList();
-
-                foreach(Screening? screening in screenings)
-                {
-                    screening.RebuildSeating(allActiveBookings.Where(b => b.ScreeningID == screening.ID));
-                }
-
-                return screenings;
-            }
-        }
-        public List<Booking> Bookings
-        {
-            get
-            {
-                using CinemaDbContext db = new CinemaDbContext();
-                return db.Bookings
-                    .Include(b => b.ScreeningDetails)
-                    .ThenInclude(s => s.Film)
-                    .Include(b => b.ScreeningDetails)
-                    .ThenInclude(s => s.Screen)
-                    .ToList();
-            }
-        }
         public string Name { get; set; }
+        private readonly string _connectionString;
 
-        public FullCinema(string name)
+        public FullCinema(string name, string connectionString = "Data Source=Cinema.db")
         {
             Name = name;
+            _connectionString = connectionString;
 
-            using var db = new CinemaDbContext();
+            using CinemaDbContext db = new CinemaDbContext(_connectionString);
             db.Database.EnsureCreated();
 
             if (!db.Movies.Any())
@@ -95,9 +47,62 @@ namespace Cinema
 
                 db.SaveChanges();
             }
-            
-
         }
+
+        public List<Movie> Movies
+        {
+            get
+            {
+                using CinemaDbContext db = new CinemaDbContext(_connectionString);
+                return db.Movies.ToList();
+            }
+        }
+        public  List<CinemaScreen> Screens
+        {
+            get
+            {
+                using CinemaDbContext db = new CinemaDbContext(_connectionString);
+                return db.Screens.ToList();
+            }
+        }
+        public List<Screening> Screenings
+        {
+            get
+            {
+                using CinemaDbContext db = new CinemaDbContext(_connectionString);
+                List<Screening> screenings = db.Screenings
+                    .Include(s => s.Film)
+                    .Include(s => s.Screen)
+                    .ToList()
+                    .OrderBy(s => s.Time)
+                    .ToList();
+
+                var allActiveBookings = db.Bookings.Where(b => !b.IsCancelled).ToList();
+
+                foreach(Screening? screening in screenings)
+                {
+                    screening.RebuildSeating(allActiveBookings.Where(b => b.ScreeningID == screening.ID));
+                }
+
+                return screenings;
+            }
+        }
+        public List<Booking> Bookings
+        {
+            get
+            {
+                using CinemaDbContext db = new CinemaDbContext(_connectionString);
+                return db.Bookings
+                    .Include(b => b.ScreeningDetails)
+                    .ThenInclude(s => s.Film)
+                    .Include(b => b.ScreeningDetails)
+                    .ThenInclude(s => s.Screen)
+                    .ToList();
+            }
+        }
+
+        
+            
 
         public string GetRevenueReport()
         {
@@ -114,7 +119,7 @@ namespace Cinema
 
         public string AddMovie(string title, string genre, int runtime, string ageRaging)
         {
-            using CinemaDbContext db = new CinemaDbContext();
+            using CinemaDbContext db = new CinemaDbContext(_connectionString);
 
             db.Movies.Add(new Movie(title, genre, runtime, ageRaging));
 
@@ -125,7 +130,7 @@ namespace Cinema
 
         public string RemoveMovie(Movie movie)
         {
-            using CinemaDbContext db = new CinemaDbContext();
+            using CinemaDbContext db = new CinemaDbContext(_connectionString);
             Movie? dbMovie = db.Movies.FirstOrDefault(m => m.ID == movie.ID);
 
             if(dbMovie == null)
@@ -150,7 +155,7 @@ namespace Cinema
 
         public string AddScreen(string screenName, int rowAmount, int columnAmount)
         {
-            using CinemaDbContext db = new CinemaDbContext();
+            using CinemaDbContext db = new CinemaDbContext(_connectionString);
 
             db.Screens.Add(new CinemaScreen(screenName, rowAmount, columnAmount));
 
@@ -161,7 +166,7 @@ namespace Cinema
 
         public string RemoveScreen(CinemaScreen screen)
         {
-            using CinemaDbContext db = new CinemaDbContext();
+            using CinemaDbContext db = new CinemaDbContext(_connectionString);
             CinemaScreen? dbScreen = db.Screens.FirstOrDefault(s => s.ID == screen.ID);
 
             if(dbScreen == null)
@@ -186,7 +191,7 @@ namespace Cinema
 
         public string AddScreening(Movie movie, CinemaScreen screen, TimeOnly time)
         {
-            using CinemaDbContext db = new CinemaDbContext();
+            using CinemaDbContext db = new CinemaDbContext(_connectionString);
 
             Movie? dbMovie = db.Movies.FirstOrDefault(m => m.ID == movie.ID);
             CinemaScreen? dbScreen = db.Screens.FirstOrDefault(s => s.ID == screen.ID);
@@ -206,7 +211,7 @@ namespace Cinema
         public string RemoveScreening(Screening screening)
         {
 
-            using CinemaDbContext db = new CinemaDbContext();
+            using CinemaDbContext db = new CinemaDbContext(_connectionString);
             Screening? dbScreening = db.Screenings
                 .Include(s => s.Film)
                 .Include(s => s.Screen)
@@ -375,7 +380,7 @@ namespace Cinema
 
             decimal totalCost = CalculatePrice(numOfPeople, rowIndex, screening.Screen.Rows);
 
-            using CinemaDbContext db = new CinemaDbContext();
+            using CinemaDbContext db = new CinemaDbContext(_connectionString);
             Screening dbScreening = db.Screenings.First(s => s.ID == screening.ID);
             dbScreening.TotalRevenue += totalCost;
 

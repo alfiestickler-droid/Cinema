@@ -7,6 +7,13 @@ namespace Cinema
 {
     public class CinemaDbContext : DbContext
     {
+        private readonly string _connectionString;
+
+        public CinemaDbContext(string connectionString = "Data Source=Cinema.db")
+        {
+            _connectionString = connectionString;
+        }
+
         public DbSet<Movie> Movies { get; set; }
         public DbSet<CinemaScreen> Screens {  get; set; }
         public DbSet<Screening> Screenings { get; set; }
@@ -14,7 +21,7 @@ namespace Cinema
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
-            optionsBuilder.UseSqlite("Data Source=Cinema.db");
+            optionsBuilder.UseSqlite(_connectionString);
         }
     }
 }
