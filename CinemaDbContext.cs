@@ -14,7 +14,7 @@ namespace Cinema
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
-            optionsBuilder.UseSqlite("Data Source-cinema.db");
+            optionsBuilder.UseSqlite("Data Source=Cinema.db");
         }
     }
 }

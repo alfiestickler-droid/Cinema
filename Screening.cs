@@ -36,7 +36,7 @@ namespace Cinema
                 int colIndex = booking.StartSeat - 1;
                 for (int i = 0; i < booking.GroupSize; i++)
                 {
-                    Seating[rowIndex, colIndex] = true;
+                    Seating[rowIndex, colIndex + i] = true;
                 }
             }
         }
@@ -119,9 +119,24 @@ namespace Cinema
 
                 TotalRevenue -= refund;
 
-                for (int i = 0; i < booking.GroupSize; i++)
+                if(Seating.GetLength(0) > 0)
                 {
-                    Seating[char.ToUpper(booking.Row) - 'A', (booking.StartSeat - 1) + i] = false;
+                    for (int i = 0; i < booking.GroupSize; i++)
+                    {
+                        Seating[char.ToUpper(booking.Row) - 'A', (booking.StartSeat - 1) + i] = false;
+                    }
+                }
+                
+
+                using CinemaDbContext db = new CinemaDbContext();
+                Booking? dbBooking = db.Bookings.FirstOrDefault(b => b.ID == booking.ID);
+                Screening? dbScreening = db.Screenings.FirstOrDefault(s => s.ID == this.ID);
+
+                if(dbBooking != null && dbScreening != null)
+                {
+                    dbBooking.IsCancelled = true;
+                    dbScreening.TotalRevenue -= refund;
+                    db.SaveChanges();
                 }
 
                 return $"The booking by {booking.CustomerName} has been cancelled and given a refund of {refund:C}";

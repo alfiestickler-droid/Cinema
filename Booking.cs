@@ -8,7 +8,7 @@ namespace Cinema
     {
         public Guid ID { get; private set; } = Guid.NewGuid();
         public string CustomerName { get; set; } = string.Empty;
-        public Guid ScreeningID { get; set; }
+        public Guid ScreeningID { get; set; } 
         public Screening ScreeningDetails { get; set; } = null!;
         public char Row { get; set; }
         public int StartSeat { get; set; }
@@ -22,6 +22,7 @@ namespace Cinema
         {
             CustomerName = customerName;
             ScreeningDetails = screeningDetails;
+            ScreeningID = screeningDetails.ID;
             Row = row;
             StartSeat = startSeat;
             GroupSize = groupSize;

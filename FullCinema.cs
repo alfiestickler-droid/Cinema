@@ -28,7 +28,7 @@ namespace Cinema
             get
             {
                 using CinemaDbContext db = new CinemaDbContext();
-                List<Screening> screenings = db.Screening
+                List<Screening> screenings = db.Screenings
                     .Include(s => s.Film)
                     .Include(s => s.Screen)
                     .ToList()
@@ -82,15 +82,15 @@ namespace Cinema
                 db.Screens.AddRange(s1, s2, s3, s4);
 
                 db.Screenings.AddRange(
-                new Screening(Movies[0], Screens[0], new TimeOnly(21, 00)),
-                new Screening(Movies[1], Screens[1], new TimeOnly(12, 00)),
-                new Screening(Movies[2], Screens[2], new TimeOnly(17, 30)),
-                new Screening(Movies[3], Screens[3], new TimeOnly(16, 00)),
-                new Screening(Movies[0], Screens[2], new TimeOnly(13, 00)),
-                new Screening(Movies[2], Screens[0], new TimeOnly(19, 30)),
-                new Screening(Movies[3], Screens[1], new TimeOnly(15, 00)),
-                new Screening(Movies[1], Screens[3], new TimeOnly(20, 30)),
-                new Screening(Movies[3], Screens[2], new TimeOnly(11, 00))
+                new Screening(m1, s1, new TimeOnly(21, 00)),
+                new Screening(m2, s2, new TimeOnly(12, 00)),
+                new Screening(m3, s3, new TimeOnly(17, 30)),
+                new Screening(m4, s4, new TimeOnly(16, 00)),
+                new Screening(m1, s3, new TimeOnly(13, 00)),
+                new Screening(m3, s1, new TimeOnly(19, 30)),
+                new Screening(m4, s2, new TimeOnly(15, 00)),
+                new Screening(m2, s4, new TimeOnly(20, 30)),
+                new Screening(m4, s3, new TimeOnly(11, 00))
                 );
 
                 db.SaveChanges();
@@ -121,11 +121,25 @@ namespace Cinema
 
         public string RemoveMovie(Movie movie)
         {
-            string movieTitle = movie.Title;
+            using CinemaDbContext db = new CinemaDbContext();
+            Movie? dbMovie = db.Movies.FirstOrDefault(m => m.ID == movie.ID);
 
-            Screenings.RemoveAll(screening => screening.Film.Title == movieTitle);
+            if(dbMovie == null)
+            {
+                return "Movie Not Found";
+            }
 
-            Movies.Remove(movie);
+            string movieTitle = dbMovie.Title;
+
+            List<Screening> relatedScreenings = db.Screenings.Where(s => s.MovieID == movie.ID).ToList();
+            List<Guid> screeningIds = relatedScreenings.Select(s => s.ID).ToList();
+
+            List<Booking> relatedBookings = db.Bookings.Where(b => screeningIds.Contains(b.ScreeningID)).ToList();
+            db.Bookings.RemoveRange(relatedBookings);
+
+            db.Screenings.RemoveRange(relatedScreenings);
+            db.Movies.Remove(dbMovie);
+            db.SaveChanges();
 
             return $"{movieTitle} has been removed from {Name}'s movies along with and screening of that film";
         }
@@ -139,11 +153,25 @@ namespace Cinema
 
         public string RemoveScreen(CinemaScreen screen)
         {
-            string screenName = screen.Name;
+            using CinemaDbContext db = new CinemaDbContext();
+            CinemaScreen? dbScreen = db.Screens.FirstOrDefault(s => s.ID == screen.ID);
 
-            Screenings.RemoveAll(screening => screening.Screen.Name == screenName);
+            if(dbScreen == null)
+            {
+                return "Screen Not Found";
+            }
 
-            Screens.Remove(screen);
+            string screenName = dbScreen.Name;
+
+            List<Screening> relatedScreenings = db.Screenings.Where(s => s.ScreenID == dbScreen.ID).ToList();
+            List<Guid> screeningIds = relatedScreenings.Select(s => s.ID).ToList();
+
+            List<Booking> relatedBookings = db.Bookings.Where(b => screeningIds.Contains(b.ScreeningID)).ToList();
+            db.Bookings.RemoveRange(relatedBookings);
+
+            db.Screenings.RemoveRange(relatedScreenings);
+            db.Screens.Remove(dbScreen);
+            db.SaveChanges();
 
             return $"{screenName} has been removed from {Name}'s screens along with any screenings in that screen";
         }
@@ -160,13 +188,26 @@ namespace Cinema
         public string RemoveScreening(Screening screening)
         {
 
-            string screeningMovie = screening.Film.Title;
-            TimeOnly screeningTime = screening.Time;
-            string screeningScreen = screening.Screen.Name;
+            using CinemaDbContext db = new CinemaDbContext();
+            Screening? dbScreening = db.Screenings
+                .Include(s => s.Film)
+                .Include(s => s.Screen)
+                .FirstOrDefault(s => s.ID == screening.ID);
 
-            Screenings.Remove(screening);
+            if(dbScreening == null)
+            {
+                return "Screening not found";
+            }
 
-            return $"Screening for {screeningMovie} at {screeningTime} in {screeningScreen} has been removed from {Name}";
+            string info = $"Screening for {dbScreening.Film.Title} at {dbScreening.Time} in {dbScreening.Screen.Name}";
+
+            List<Booking> relatedBookings = db.Bookings.Where(b => b.ScreeningID == screening.ID).ToList();
+            db.Bookings.RemoveRange(relatedBookings);
+
+            db.Screenings.Remove(dbScreening);
+            db.SaveChanges();
+
+            return $"{info} has been removed from {Name}";
         }
 
         public string GetSchedule()
@@ -298,9 +339,13 @@ namespace Cinema
 
             decimal totalCost = CalculatePrice(numOfPeople, rowIndex, screening.Screen.Rows);
 
-            screening.TotalRevenue += totalCost;
+            using CinemaDbContext db = new CinemaDbContext();
+            Screening dbScreening = db.Screenings.First(s => s.ID == screening.ID);
+            dbScreening.TotalRevenue += totalCost;
 
-            Bookings.Add(new Booking(customerName, screening, row, col, numOfPeople, totalCost));
+            Booking newBooking = new Booking(customerName, dbScreening, row, col, numOfPeople, totalCost);
+            db.Bookings.Add(newBooking);
+            db.SaveChanges();
 
             return $"You have booked {numOfPeople} seat(s) in row {char.ToUpper(row)} starting at seat {col} for {totalCost:C}\nBooking ID: {Bookings[Bookings.Count - 1].ID}";
 

@@ -56,7 +56,7 @@ namespace Cinema
             else if (sameNameCount == 1)
             {
                 Booking? cancelBooking = App.Cinema1.Bookings
-                                         .FirstOrDefault(bookingName => bookingName.CustomerName.Trim().Equals(
+                                         .FirstOrDefault(bookingName => !bookingName.IsCancelled && bookingName.CustomerName.Trim().Equals(
                                              CancelNameTextbox.Text.Trim(),
                                              StringComparison.OrdinalIgnoreCase));
 
