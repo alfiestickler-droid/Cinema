@@ -114,7 +114,11 @@ namespace Cinema
 
         public string AddMovie(string title, string genre, int runtime, string ageRaging)
         {
-            Movies.Add(new Movie(title, genre, runtime, ageRaging));
+            using CinemaDbContext db = new CinemaDbContext();
+
+            db.Movies.Add(new Movie(title, genre, runtime, ageRaging));
+
+            db.SaveChanges();
 
             return $"{title} has been added to {Name}'s movies";
         }
@@ -146,7 +150,11 @@ namespace Cinema
 
         public string AddScreen(string screenName, int rowAmount, int columnAmount)
         {
-            Screens.Add(new CinemaScreen(screenName, rowAmount, columnAmount));
+            using CinemaDbContext db = new CinemaDbContext();
+
+            db.Screens.Add(new CinemaScreen(screenName, rowAmount, columnAmount));
+
+            db.SaveChanges();
 
             return $"{screenName} with {rowAmount} rows and {columnAmount} columns has been added to {Name}";
         }
@@ -178,9 +186,19 @@ namespace Cinema
 
         public string AddScreening(Movie movie, CinemaScreen screen, TimeOnly time)
         {
-            Screenings.Add(new Screening(movie, screen, time));
+            using CinemaDbContext db = new CinemaDbContext();
 
-            Screenings.Sort((a, b) => a.Time.CompareTo(b.Time));
+            Movie? dbMovie = db.Movies.FirstOrDefault(m => m.ID == movie.ID);
+            CinemaScreen? dbScreen = db.Screens.FirstOrDefault(s => s.ID == screen.ID);
+
+            if (dbMovie == null || dbScreen == null)
+            {
+                return "Movie or screen not found";
+            }
+
+            db.Screenings.Add(new Screening(dbMovie, dbScreen, time));
+
+            db.SaveChanges();
 
             return $"a screening for {movie.Title} has been added on screen {screen.Name} at {time}";
         }
@@ -235,7 +253,16 @@ namespace Cinema
             {
                 listOfMovies += $"{movie.ToString()}\n\n";
             }
-            return listOfMovies;
+
+            if(listOfMovies == "")
+            {
+                return "No movies found";
+            }
+            else
+            {
+                return listOfMovies;
+            }
+            
         }
 
         public string GetScreens()
@@ -245,7 +272,16 @@ namespace Cinema
             {
                 listofScreens += $"\n{screen.Name}";
             }
-            return listofScreens;
+
+            if (listofScreens == "")
+            {
+                return "No screens found";
+            }
+            else
+            {
+                return listofScreens;
+            }
+            
         }
 
         public string SearchMoviesTitle(string query)
@@ -255,7 +291,7 @@ namespace Cinema
 
             foreach (Movie movie in Movies)
             {
-                if (query == movie.Title.ToLower().Trim())
+                if (movie.Title.ToLower().Contains(query))
                 {
                     results += $"{movie.ToString()}\n";
                 }
@@ -274,7 +310,7 @@ namespace Cinema
 
             foreach (Movie movie in Movies)
             {
-                if (query == movie.Genre.ToLower().Trim())
+                if (movie.Genre.ToLower().Contains(query))
                 {
                     results += $"{movie.ToString()}\n";
                 }
