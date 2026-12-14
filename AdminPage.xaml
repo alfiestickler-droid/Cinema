@@ -42,11 +42,13 @@
 
                 <Button x:Name="SearchButton"
                         Click="CheckPassword_Click"
-                        Cursor="Hand"
                         Content="Enter"
                         Padding="10,0,10,0"
                         Margin="10,0,0,0"
-                        IsDefault="True"/>
+                        IsDefault="True"
+                        Background="#381394"
+                        Foreground="White"
+                        Cursor="Hand"/>
             </StackPanel>
         </StackPanel>
 
@@ -60,7 +62,10 @@
                         Padding="10"
                         Width="90" 
                         Click="AdminMenu_Click"
-                    Visibility="Visible"/>
+                    Visibility="Visible"
+                        Background="#381394"
+                        Foreground="White"
+                        Cursor="Hand"/>
 
                 <TextBlock Text="Add Movie"
                            x:Name="AddMovieTitle"
@@ -150,14 +155,20 @@
                         Margin="10"
                         Padding="10"
                         Width="120" 
-                        Click="AddMovie_Click"/>
+                        Click="AddMovie_Click"
+                    Background="#381394"
+                    Foreground="White"
+                    Cursor="Hand"/>
 
                 <Button 
                         Content="Remove Movie"
                         Margin="10"
                         Padding="10"
                         Width="120" 
-                        Click="RemoveMovie_Click"/>
+                        Click="RemoveMovie_Click"
+                    Background="#381394"
+                    Foreground="White"
+                    Cursor="Hand"/>
             </StackPanel>
 
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
@@ -166,14 +177,20 @@
             Margin="10"
             Padding="10"
             Width="120" 
-            Click="AddScreen_Click"/>
+            Click="AddScreen_Click"
+                    Background="#381394"
+Foreground="White"
+Cursor="Hand"/>
 
                 <Button 
             Content="Remove Screen"
             Margin="10"
             Padding="10"
             Width="120" 
-            Click="RemoveScreen_Click"/>
+            Click="RemoveScreen_Click"
+                    Background="#381394"
+Foreground="White"
+Cursor="Hand"/>
             </StackPanel>
 
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
@@ -182,14 +199,20 @@
             Margin="10"
             Padding="10"
             Width="120" 
-            Click="AddScreening_Click"/>
+            Click="AddScreening_Click"
+                    Background="#381394"
+Foreground="White"
+Cursor="Hand"/>
 
                 <Button 
             Content="RemoveScreening"
             Margin="10"
             Padding="10"
             Width="120" 
-            Click="RemoveScreening_Click"/>
+            Click="RemoveScreening_Click"
+                    Background="#381394"
+Foreground="White"
+Cursor="Hand"/>
             </StackPanel>
 
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
@@ -198,14 +221,20 @@
             Margin="10"
             Padding="10"
             Width="120" 
-            Click="RevenueReport_Click"/>
+            Click="RevenueReport_Click"
+                    Background="#381394"
+Foreground="White"
+Cursor="Hand"/>
 
                 <Button 
                        Content="Cinema Options"
                        Margin="10"
                        Padding="10"
                        Width="120" 
-                       Click="CinemaOptions_Click"/>
+                       Click="CinemaOptions_Click"
+                    Background="#381394"
+Foreground="White"
+Cursor="Hand"/>
 
             </StackPanel>
 
@@ -259,17 +288,23 @@
                     <TextBox x:Name="AddMovieTitleTextbox"
                              Width="250"
                              Height="29.95"
-                             Margin="0,0,0,10"/>
+                             Margin="0,0,0,10"
+                             Background="#010863"
+Foreground="White"/>
 
                     <TextBox x:Name="AddMovieGenreTextbox"
                              Width="250"
                              Height="29.95"
-                             Margin="0,0,0,10"/>
+                             Margin="0,0,0,10"
+                             Background="#010863"
+Foreground="White"/>
 
                     <TextBox x:Name="AddMovieDurationTextbox"
                              Width="250"
                              Height="29.95"
-                             Margin="0,0,0,10"/>
+                             Margin="0,0,0,10"
+                             Background="#010863"
+Foreground="White"/>
 
                     <ComboBox Height="29.95" x:Name="AddMovieAgeRatingCombo">
 
@@ -287,7 +322,10 @@
                     Click="ConfirmAddMovie_Click"
                     Padding="10"
                     Width="90"
-                    Margin="0,20"/>
+                    Margin="0,20"
+                    Background="#381394"
+Foreground="White"
+Cursor="Hand"/>
                 
                 </StackPanel>
 
@@ -307,7 +345,10 @@
         Padding="10"
         Width="90" 
         Click="AdminMenu_Click"
-    Visibility="Visible"/>
+    Visibility="Visible"
+                Background="#381394"
+Foreground="White"
+Cursor="Hand"/>
 
         </StackPanel>
 
@@ -325,7 +366,10 @@
         Click="ConfirmRemoveMovie_Click"
         Padding="10"
         Width="100"
-        Margin="0,20"/>
+        Margin="0,20"
+                    Background="#381394"
+Foreground="White"
+Cursor="Hand"/>
 
         </StackPanel>
 
@@ -345,7 +389,10 @@
     Padding="10"
     Width="90" 
     Click="AdminMenu_Click"
-    Visibility="Visible"/>
+    Visibility="Visible"
+                Background="#381394"
+Foreground="White"
+Cursor="Hand"/>
 
         </StackPanel>
 
@@ -392,17 +439,23 @@
                     <TextBox x:Name="AddScreenTitleTextbox"
                      Width="250"
                      Height="29.95"
-                     Margin="0,0,0,10"/>
+                     Margin="0,0,0,10"
+                             Background="#010863"
+Foreground="White"/>
 
                     <TextBox x:Name="AddScreenrowsTextbox"
                      Width="250"
                      Height="29.95"
-                     Margin="0,0,0,10"/>
+                     Margin="0,0,0,10"
+                             Background="#010863"
+Foreground="White"/>
 
                     <TextBox x:Name="AddScreencolumnsTextbox"
                      Width="250"
                      Height="29.95"
-                     Margin="0,0,0,10"/>
+                     Margin="0,0,0,10"
+                             Background="#010863"
+Foreground="White"/>
 
                     
                 </StackPanel>
@@ -412,7 +465,10 @@
             Click="ConfirmAddScreen_Click"
             Padding="10"
             Width="90"
-            Margin="0,20"/>
+            Margin="0,20"
+                    Background="#381394"
+Foreground="White"
+Cursor="Hand"/>
 
         </StackPanel>
 
@@ -432,7 +488,10 @@
                     Padding="10"
                     Width="90" 
                     Click="AdminMenu_Click"
-                    Visibility="Visible"/>
+                    Visibility="Visible"
+                Background="#381394"
+Foreground="White"
+Cursor="Hand"/>
 
         </StackPanel>
 
@@ -450,7 +509,10 @@
                     Click="ConfirmRemoveScreen_Click"
                     Padding="10"
                     Width="110"
-                    Margin="0,20"/>
+                    Margin="0,20"
+                    Background="#381394"
+Foreground="White"
+Cursor="Hand"/>
 
         </StackPanel>
 
@@ -470,7 +532,10 @@
                     Padding="10"
                     Width="90" 
                     Click="AdminMenu_Click"
-                    Visibility="Visible"/>
+                    Visibility="Visible"
+                Background="#381394"
+Foreground="White"
+Cursor="Hand"/>
 
         </StackPanel>
 
@@ -531,7 +596,9 @@
                     <TextBox x:Name="AddScreeningTimeTextbox"
                              Width="250"
                              Height="29.95"
-                             Margin="0,0,0,10"/>
+                             Margin="0,0,0,10"
+                             Background="#010863"
+Foreground="White"/>
                 </StackPanel>
             </Grid>
 
@@ -559,7 +626,10 @@
             Padding="10"
             Width="90" 
             Click="AdminMenu_Click"
-            Visibility="Visible"/>
+            Visibility="Visible"
+                Background="#381394"
+Foreground="White"
+Cursor="Hand"/>
 
         </StackPanel>
 
@@ -577,7 +647,10 @@
             Click="ConfirmRemoveScreening_Click"
             Padding="10"
             Width="120"
-            Margin="0,20"/>
+            Margin="0,20"
+                    Background="#381394"
+Foreground="White"
+Cursor="Hand"/>
 
         </StackPanel>
 
@@ -597,7 +670,10 @@
             Padding="10"
             Width="90" 
             Click="AdminMenu_Click"
-            Visibility="Visible"/>
+            Visibility="Visible"
+                Background="#381394"
+Foreground="White"
+Cursor="Hand"/>
 
         </StackPanel>
 
@@ -620,7 +696,10 @@
                        Width="90" 
                        Click="AdminMenu_Click"
                        Visibility="Visible"
-                    Margin="0,0,0,20"/>
+                    Margin="0,0,0,20"
+                    Background="#381394"
+Foreground="White"
+Cursor="Hand"/>
 
             </StackPanel>
 
@@ -661,12 +740,16 @@
                     <TextBox x:Name="ChangeCinemaName"
                              Width="250"
                              Height="29.95"
-                             Margin="0,0,0,10"/>
+                             Margin="0,0,0,10"
+                             Background="#010863"
+Foreground="White"/>
 
                     <TextBox x:Name="ChangeAdminPassword"
                              Width="250"
                              Height="29.95"
-                             Margin="0,0,0,10"/>
+                             Margin="0,0,0,10"
+                             Background="#010863"
+Foreground="White"/>
 
                 </StackPanel>
 
@@ -676,12 +759,18 @@
                             Content="Confirm"
                             Padding="5"
                             Margin="0,0,0,10"
-                            Height="29.95" Click="ConfirmCinemaName_Click"/>
+                            Height="29.95" Click="ConfirmCinemaName_Click"
+                            Background="#381394"
+Foreground="White"
+Cursor="Hand"/>
 
                     <Button x:Name="ConfirmPassword"
                             Content="Confirm"
                             Padding="5"
-                            Height="29.95" Click="ConfirmPassword_Click"/>
+                            Height="29.95" Click="ConfirmPassword_Click"
+                            Background="#381394"
+Foreground="White"
+Cursor="Hand"/>
 
                 </StackPanel>
             </Grid>

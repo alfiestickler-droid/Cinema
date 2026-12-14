@@ -48,7 +48,9 @@
                Margin="0,0,10,0"/>
 
                 <TextBox x:Name="CancelNameTextbox"
-             Width="250"/>
+             Width="250"
+                         Background="#010863"
+Foreground="White"/>
                 
             </StackPanel>
 
@@ -56,7 +58,11 @@
                     Content="Continue"
                     Margin="10"
                     Padding="10"
-                    Width="90" Click="ContinueCancel_Click"/>
+                    Width="90" 
+                    Click="ContinueCancel_Click"
+                    Background="#381394"
+                    Foreground="White"
+                    Cursor="Hand"/>
 
         </StackPanel>
 
@@ -83,7 +89,11 @@
                     Content="Continue"
                     Margin="10"
                     Padding="10"
-                    Width="90" Click="ContinueConfirmation_Click"/>
+                    Width="90" 
+                    Click="ContinueConfirmation_Click"
+                    Background="#381394"
+                    Foreground="White"
+                    Cursor="Hand"/>
         </StackPanel>
 
         <StackPanel x:Name="CancelIDStack" Grid.Row="1" Visibility="Collapsed">
@@ -105,7 +115,9 @@
                            Margin="0,0,10,0"/>
 
                 <TextBox x:Name="CancelIDTextbox"
-                         Width="250"/>
+                         Width="250"
+                         Background="#010863"
+Foreground="White"/>
 
             </StackPanel>
 
@@ -113,7 +125,11 @@
          Content="Continue"
          Margin="10"
          Padding="10"
-         Width="90" Click="ContinueCancelID_Click"/>
+         Width="90" 
+                    Click="ContinueCancelID_Click"
+                    Background="#381394"
+                    Foreground="White"
+                    Cursor="Hand"/>
 
         </StackPanel>
 

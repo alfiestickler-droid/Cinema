@@ -9,6 +9,43 @@
       Title="Home">
 
     <Grid>
-        
+        <Grid.RowDefinitions>
+
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+
+        </Grid.RowDefinitions>
+
+        <TextBlock x:Name="CinemaWelcomeText"
+                   Grid.Row="0"
+                   FontSize="40"
+                   FontWeight="Bold"
+                   HorizontalAlignment="Center"
+                   Padding="10"
+                   Background="#010863"
+                   Foreground="White"
+                   Margin="0,20,0,0"/>
+
+        <StackPanel Grid.Row="1">
+
+            <TextBlock Text="Next Screening"
+           FontSize="20"
+           HorizontalAlignment="Center"
+           Padding="10"
+           Background="#010863"
+           Foreground="White"
+           Margin="0,20,0,0"/>
+
+            <TextBlock x:Name="NextScreeningText"
+                       FontSize="15"
+                       HorizontalAlignment="Center"
+                       Padding="10"
+                       Background="#010863"
+                       Foreground="White"/>
+
+
+
+
+        </StackPanel>
     </Grid>
 </Page>

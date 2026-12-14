@@ -18,9 +18,21 @@ namespace Cinema
     /// </summary>
     public partial class Home : Page
     {
+        
+
         public Home()
         {
             InitializeComponent();
+            CinemaWelcomeText.Text = $"Welcome to {App.Cinema1.Name}";
+
+            TimeOnly currentTime = TimeOnly.FromDateTime(DateTime.Now);
+
+            Screening nextScreening = App.Cinema1.Screenings
+                                      .Where(x => x.Time > currentTime)
+                                      .OrderBy(x => x.Time)
+                                      .FirstOrDefault();
+
+            NextScreeningText.Text = nextScreening.ToString();
         }
     }
 }

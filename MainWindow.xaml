@@ -24,7 +24,9 @@
                         Width="90"
                         Margin="10,0,0,0"
                         Click="homePage_Click"
-                        Cursor="Hand"/>
+                        Cursor="Hand"
+                        Background="#4cc8ed"
+                        Foreground="White"/>
 
                 <Button x:Name="movies"
                         Content="Movies"
@@ -33,7 +35,9 @@
                         Width="90"
                         Margin="10,0,0,0"
                         Click="MovieListPage_Click"
-                        Cursor="Hand"/>
+                        Cursor="Hand"
+                        Background="#4cc8ed"
+Foreground="White"/>
 
                 <Button x:Name="Admin"
                         Content="Admin"
@@ -42,7 +46,9 @@
                         Width="90"
                         Margin="10,0,0,0"
                         Click="Admin_Click"
-                        Cursor="Hand"/>
+                        Cursor="Hand"
+                        Background="#4cc8ed"
+Foreground="White"/>
 
 
 
@@ -65,7 +71,9 @@
                         Width="90"
                         Margin="10,0,0,0"
                         Click="SchedulePage_Click"
-                        Cursor="Hand"/>
+                        Cursor="Hand"
+                        Background="#4cc8ed"
+Foreground="White"/>
 
                 <Button x:Name="book"
                         Content="Book"
@@ -74,7 +82,9 @@
                         Width="90"
                         Margin="10,0,0,0"
                         Click="BookPage_Click"
-                        Cursor="Hand"/>
+                        Cursor="Hand"
+                        Background="#4cc8ed"
+                        Foreground="White"/>
 
                 <Button x:Name="cancel"
                         Content="Cancel"
@@ -83,7 +93,9 @@
                         Width="90"
                         Margin="10,0,10,0"
                         Click="CancelPage_Click"
-                        Cursor="Hand"/>
+                        Cursor="Hand"
+                        Background="#4cc8ed"
+                        Foreground="White"/>
 
 
             </StackPanel>

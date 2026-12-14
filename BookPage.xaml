@@ -32,7 +32,7 @@
                    Margin="0,20,0,0"/>
 
 
-        <StackPanel x:Name="ScreeningStack" Grid.Row="1" Visibility="Visible">
+        <StackPanel x:Name="ScreeningStack" Grid.Row="1" Visibility="Collapsed">
 
                 
             <TextBlock Text="Pick a screening"
@@ -54,11 +54,14 @@
                     Content="Continue"
                     Margin="10"
                     Padding="10"
-                    Width="90" Click="ContinueScreening_Click"/>
+                    Width="90" Click="ContinueScreening_Click"
+                    Background="#381394"
+                    Foreground="White"
+                    Cursor="Hand"/>
 
         </StackPanel>
 
-        <StackPanel x:Name="DetailsStack" Grid.Row="1" Visibility="Collapsed">
+        <StackPanel x:Name="DetailsStack" Grid.Row="1" Visibility="Visible">
 
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,300,0">
                     
@@ -67,7 +70,10 @@
                             Margin="10,30,190,10"
                             Padding="10"
                             Width="90" 
-                            Click="BackDetails_Click"/>
+                            Click="BackDetails_Click"
+                            Background="#381394"
+                            Foreground="White"
+                            Cursor="Hand"/>
 
                     <TextBlock Text="Enter Details"
                                Background="#010863"
@@ -88,7 +94,9 @@
                            Margin="0,0,10,0"/>
 
                 <TextBox x:Name="BookingNameTextbox"
-                         Width="250"/>
+                         Width="250"
+                         Background="#010863"
+                         Foreground="White"/>
             </StackPanel>
 
             <StackPanel Orientation="Horizontal" Margin="15" HorizontalAlignment="Center">
@@ -110,7 +118,11 @@
             Content="Continue"
             Margin="10"
             Padding="10"
-            Width="90" Click="ContinueDetails_Click"/>
+            Width="90" 
+                    Click="ContinueDetails_Click"
+                    Background="#381394"
+                    Foreground="White"
+                    Cursor="Hand"/>
 
         </StackPanel>
 
@@ -122,7 +134,10 @@
                             Margin="10,30,190,10"
                             Padding="10"
                             Width="90" 
-                            Click="BackSeatSel_Click"/>
+                            Click="BackSeatSel_Click"
+                            Background="#381394"
+                            Foreground="White"
+                            Cursor="Hand"/>
 
                     <TextBlock Text="Select Seats"
                Background="#010863"
@@ -154,7 +169,11 @@
                         Content="Continue"
                         Margin="10"
                         Padding="10"
-                        Width="90" Click="ContinueSeatSel_Click"/>
+                        Width="90" 
+                        Click="ContinueSeatSel_Click"
+                        Background="#381394"
+                        Foreground="White"
+                        Cursor="Hand"/>
 
             </StackPanel>
 
@@ -188,7 +207,11 @@
         Content="Continue"
         Margin="10"
         Padding="10"
-        Width="90" Click="ContinueConfirmation_Click"/>
+        Width="90" 
+                        Click="ContinueConfirmation_Click"
+                        Background="#381394"
+                        Foreground="White"
+                        Cursor="Hand"/>
 
             </StackPanel>
 

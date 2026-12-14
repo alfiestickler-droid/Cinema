@@ -40,7 +40,10 @@
                     Content="View Seating"
                     Margin="10"
                     Padding="10"
-                    Width="90" Click="ContinueScreening_Click"/>
+                    Width="90" Click="ContinueScreening_Click"
+                    Background="#381394"
+Foreground="White"
+Cursor="Hand"/>
 
         </StackPanel>
 
@@ -59,7 +62,10 @@
         Content="Back"
         Padding="10"
         Width="90" 
-        Click="BackSeatSel_Click"/>
+        Click="BackSeatSel_Click"
+                    Background="#381394"
+Foreground="White"
+Cursor="Hand"/>
 
         </StackPanel>
         
