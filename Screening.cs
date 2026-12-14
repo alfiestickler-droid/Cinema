@@ -1,16 +1,23 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations.Schema;
 using System.Text;
 
 namespace Cinema
 {
     public class Screening
     {
-        public Movie Film { get; set; }
-        public CinemaScreen Screen { get; set; }
+        public Guid ID { get; set; } = Guid.NewGuid();
+        public Guid MovieID { get; set; }
+        public Movie Film { get; set; } = null!;
+        public Guid ScreenID { get; set; }
+        public CinemaScreen Screen { get; set; } = null!;
         public TimeOnly Time { get; set; }
-        public bool[,] Seating { get; private set; }
+        [NotMapped]
+        public bool[,] Seating { get; private set; } = new bool[0,0];
         public decimal TotalRevenue { get; set; }
+
+        public Screening() { }
 
         public Screening(Movie film, CinemaScreen screen, TimeOnly time)
         {
@@ -18,6 +25,20 @@ namespace Cinema
             Screen = screen;
             Time = time;
             Seating = new bool[screen.Rows, screen.Cols];
+        }
+
+        public void RebuildSeating(IEnumerable<Booking> screeningBookings)
+        {
+            Seating = new bool[Screen.Rows, Screen.Cols];
+            foreach (Booking booking in screeningBookings.Where(b => !b.IsCancelled))
+            {
+                int rowIndex = char.ToUpper(booking.Row) - 'A';
+                int colIndex = booking.StartSeat - 1;
+                for (int i = 0; i < booking.GroupSize; i++)
+                {
+                    Seating[rowIndex, colIndex] = true;
+                }
+            }
         }
 
         public override string ToString()

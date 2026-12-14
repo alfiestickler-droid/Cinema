@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Microsoft.EntityFrameworkCore;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
@@ -6,35 +7,95 @@ namespace Cinema
 {
     public class FullCinema
     {
-        public readonly List<Movie> Movies = new List<Movie>();
-        public readonly List<CinemaScreen> Screens = new List<CinemaScreen>();
-        public readonly List<Screening> Screenings = new List<Screening>();
-        public List<Booking> Bookings = new List<Booking>();
+        public List<Movie> Movies
+        {
+            get
+            {
+                using CinemaDbContext db = new CinemaDbContext();
+                return db.Movies.ToList();
+            }
+        }
+        public  List<CinemaScreen> Screens
+        {
+            get
+            {
+                using CinemaDbContext db = new CinemaDbContext();
+                return db.Screens.ToList();
+            }
+        }
+        public List<Screening> Screenings
+        {
+            get
+            {
+                using CinemaDbContext db = new CinemaDbContext();
+                List<Screening> screenings = db.Screening
+                    .Include(s => s.Film)
+                    .Include(s => s.Screen)
+                    .ToList()
+                    .OrderBy(s => s.Time)
+                    .ToList();
+
+                var allActiveBookings = db.Bookings.Where(b => !b.IsCancelled).ToList();
+
+                foreach(Screening? screening in screenings)
+                {
+                    screening.RebuildSeating(allActiveBookings.Where(b => b.ScreeningID == screening.ID));
+                }
+
+                return screenings;
+            }
+        }
+        public List<Booking> Bookings
+        {
+            get
+            {
+                using CinemaDbContext db = new CinemaDbContext();
+                return db.Bookings
+                    .Include(b => b.ScreeningDetails)
+                    .ThenInclude(s => s.Film)
+                    .Include(b => b.ScreeningDetails)
+                    .ThenInclude(s => s.Screen)
+                    .ToList();
+            }
+        }
         public string Name { get; set; }
 
         public FullCinema(string name)
         {
             Name = name;
 
-            Movies.Add(new Movie("The Clockwork Archipelago", "Steampunk Adventure", 124, "PG"));
-            Movies.Add(new Movie("Static on Channel 9", "Psychological Thriller", 108, "15"));
-            Movies.Add(new Movie("Barnaby’s Biscuit Heist", "Animated Family Comedy", 192, "U"));
-            Movies.Add(new Movie("Ashes of the Red Star", "Sci-Fi Noir", 141, "18"));
+            using var db = new CinemaDbContext();
+            db.Database.EnsureCreated();
 
-            Screens.Add(new CinemaScreen("Screen 1", 10, 12));
-            Screens.Add(new CinemaScreen("Screen 2", 10, 12));
-            Screens.Add(new CinemaScreen("Screen 3", 10, 12));
-            Screens.Add(new CinemaScreen("Screen 4", 10, 12));
+            if (!db.Movies.Any())
+            {
+                Movie m1 = new Movie("The Clockwork Archipelago", "Steampunk Adventure", 124, "PG");
+                Movie m2 = new Movie("Static on Channel 9", "Psychological Thriller", 108, "15");
+                Movie m3 = new Movie("Barnaby’s Biscuit Heist", "Animated Family Comedy", 192, "U");
+                Movie m4 = new Movie("Ashes of the Red Star", "Sci-Fi Noir", 141, "18");
+                db.Movies.AddRange(m1, m2, m3, m4);
 
-            AddScreening(Movies[0], Screens[0], new TimeOnly(21, 00));
-            AddScreening(Movies[1], Screens[1], new TimeOnly(12, 00));
-            AddScreening(Movies[2], Screens[2], new TimeOnly(17, 30));
-            AddScreening(Movies[3], Screens[3], new TimeOnly(16, 00));
-            AddScreening(Movies[0], Screens[2], new TimeOnly(13, 00));
-            AddScreening(Movies[2], Screens[0], new TimeOnly(19, 30));
-            AddScreening(Movies[3], Screens[1], new TimeOnly(15, 00));
-            AddScreening(Movies[1], Screens[3], new TimeOnly(20, 30));
-            AddScreening(Movies[3], Screens[2], new TimeOnly(11, 00));
+                CinemaScreen s1 = new CinemaScreen("Screen 1", 10, 12);
+                CinemaScreen s2 = new CinemaScreen("Screen 2", 10, 12);
+                CinemaScreen s3 = new CinemaScreen("Screen 3", 10, 12);
+                CinemaScreen s4 = new CinemaScreen("Screen 4", 10, 12);
+                db.Screens.AddRange(s1, s2, s3, s4);
+
+                db.Screenings.AddRange(
+                new Screening(Movies[0], Screens[0], new TimeOnly(21, 00)),
+                new Screening(Movies[1], Screens[1], new TimeOnly(12, 00)),
+                new Screening(Movies[2], Screens[2], new TimeOnly(17, 30)),
+                new Screening(Movies[3], Screens[3], new TimeOnly(16, 00)),
+                new Screening(Movies[0], Screens[2], new TimeOnly(13, 00)),
+                new Screening(Movies[2], Screens[0], new TimeOnly(19, 30)),
+                new Screening(Movies[3], Screens[1], new TimeOnly(15, 00)),
+                new Screening(Movies[1], Screens[3], new TimeOnly(20, 30)),
+                new Screening(Movies[3], Screens[2], new TimeOnly(11, 00))
+                );
+
+                db.SaveChanges();
+            }
+            
 
         }
 
