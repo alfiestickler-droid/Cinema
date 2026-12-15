@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations.Schema;
 using System.Text;
+using System.Text.Json.Serialization;
 
 namespace Cinema
 {
@@ -15,6 +16,7 @@ namespace Cinema
         public CinemaScreen Screen { get; set; } = null!;
         public TimeOnly Time { get; set; }
         [NotMapped]
+        [JsonIgnore]
         public bool[,] Seating { get; private set; } = new bool[0,0];
         public decimal TotalRevenue { get; set; }
 

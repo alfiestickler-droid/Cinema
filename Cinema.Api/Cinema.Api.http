@@ -3,4 +3,26 @@
 GET {{Cinema.Api_HostAddress}}/weatherforecast/
 Accept: application/json
 
-###
+### 1. Get all movies
+GET {{Cinema.Api_HostAddress}}/api/cinema/movies
+Accept: application/json
+
+
+### 2. Get chronilogical screenings
+GET {{Cinema.Api_HostAddress}}/api/cinema/screenings
+Accept: application/json
+
+### 3. Book 2 seats (paste a screening "id" from request #2)
+POST {{Cinema.Api_HostAddress}}/api/cinema/bookings
+Content-Type: application/json
+
+{
+  "screeningId": "0a399164-68ca-41b3-83ea-52caf474ac08",
+  "customerName": "Alice",
+  "groupSize": 2,
+  "row": "E",
+  "startSeat": 1
+}
+
+### 4. Cancel booking (paste the booking "id" from GET /bookings)
+DELETE {{Cinema.Api_HostAddress}}/api/cinema/bookings/6e736589-b5d9-4c7b-8f19-0ecc399d2ea8
