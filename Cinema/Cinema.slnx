@@ -1,5 +1,5 @@
 <Solution>
-  <Project Path="../Cinema.Api/Cinema.Api.csproj" Id="050340cc-a43f-46f8-991e-12d30d5edefb" />
+  <Project Path="../Cinema.Api/Cinema.Api.csproj" Id="d7bd1acb-44c3-4c9b-a4b2-07c035bbff0c" />
   <Project Path="../Cinema.core/Cinema.core.csproj" Id="0ab81a4d-0048-4fb7-ab05-dd9667866bde" />
   <Project Path="../Cinema.Tests/Cinema.Tests.csproj" Id="e0a1bcac-ce06-4c3b-bf03-835f996f51d5" />
   <Project Path="Cinema.csproj" />
