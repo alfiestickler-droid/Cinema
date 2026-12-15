@@ -16,4 +16,8 @@
     </PackageReference>
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\Cinema.core\Cinema.core.csproj" />
+  </ItemGroup>
+
 </Project>
