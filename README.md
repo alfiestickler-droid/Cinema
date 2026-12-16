@@ -45,3 +45,6 @@ Key Features
 | `POST` | `/api/cinema/bookings` | Book adjacent seats for a screening (`CreateBookingRequest`) |
 | `DELETE` | `/api/cinema/bookings/{id}` | Cancel an active booking, issue a 50% refund, and reopen seats |
 | `GET` | `/api/cinema/revenue` | Retrieve per-screening and total cinema revenue |
+
+## Disclaimer
+I made this project while still learning, the Cinema.core and Cinema folders were made by myself as a base, then I used AI to help me on Cinema.Tests and Cinema.Api so I could learn how unit testing and api works.
